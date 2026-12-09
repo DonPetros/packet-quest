@@ -1,5 +1,5 @@
 /* Packet Quest service worker – caches the app shell so it works offline in Safari. */
-const CACHE = 'packet-quest-685989250';
+const CACHE = 'packet-quest-410025353';
 const ASSETS = [
   './',
   './index.html',
