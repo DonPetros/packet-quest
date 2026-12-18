@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<title>Packet Quest v5 – CCNA Trainer</title>
+<title>Packet Quest v6 – CCNA Trainer</title>
 <style>
 :root{
   --bg:#0a1016;--panel:#0f1820;--panel2:#142130;--line:#203345;--line2:#2b4560;--text:#d8e4ec;--muted:#8aa3b4;
@@ -384,6 +384,67 @@ ol.worked{padding-left:22px;line-height:1.55}ol.worked li{margin:4px 0}
 .osiref td{font-size:13px}
 @media (max-width:700px){.osistage{grid-template-columns:1fr 1fr}.osistage .mid{grid-column:1/3;grid-row:1}.ls{font-size:11.5px;padding:4px 6px}.cellin{min-width:118px}}
 @media (prefers-reduced-motion:reduce){.pop,.bitsflow{animation:none}}
+
+/* ===== v6: IPv4 Master Lab, Network Builder & New OSI Games ===== */
+.v6bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.v6oct{background:#0b1620;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.v6oct .oh{font-size:11px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)}
+.v6bits{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.v6bit{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 0;border-radius:4px;text-align:center}
+.v6bit.n{background:#0c3152;color:#38bdf8;border:1px solid #0ea5e9}
+.v6bit.h{background:#3b2808;color:#fbbf24;border:1px solid #f59e0b}
+.v6blocks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.v6blk{flex:1 1 140px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;min-width:0}
+.v6blk.cur{border-color:var(--green);background:#0d261a;box-shadow:0 0 0 1px var(--green)}
+.v6blk b{display:block;font-family:var(--mono);font-size:13px;color:var(--text)}
+.v6numline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.v6nl{background:#0b1620;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;min-width:0}
+.v6nl small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.v6nl b{display:block;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.v6nl.net{border-top:3px solid #38bdf8}.v6nl.first{border-top:3px solid #22c55e}.v6nl.mid{border-top:3px solid #a78bfa}.v6nl.last{border-top:3px solid #22c55e}.v6nl.bc{border-top:3px solid #f59e0b}
+.v6cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.v6card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.v6card h4{margin:0 0 5px;font-size:14.5px;color:var(--blue)}
+.v6card p{margin:0;font-size:13.5px;color:var(--text)}
+.v6hint{background:#182030;border:1px solid #3b82f6;border-left:4px solid #38bdf8;border-radius:8px;padding:9px 11px;margin:8px 0;font-size:13.5px}
+.v6mtbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+.v6mtbl th,.v6mtbl td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+.v6mtbl th{background:var(--panel2);font-family:var(--mono);font-size:12.5px;word-break:break-word}
+.v6mtbl td:first-child{text-align:left;font-weight:600;min-width:165px}
+.v6cellbtn{width:100%;min-height:38px;border-radius:7px;border:1px solid var(--line2);background:#0b1620;color:var(--muted);font-size:13px;font-weight:700}
+.v6cellbtn.sel{background:#0c2d48;border-color:var(--blue);color:#fff}
+.v6cellbtn.ok{background:#0e2d1d;border-color:var(--green);color:#4ade80}
+.v6cellbtn.bad{background:#2d1111;border-color:var(--red);color:#fca5a5}
+.nbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.nbcard{display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 12px;transition:border-color .15s}
+.nbcard:hover{border-color:var(--blue)}.nbcard.done{border-color:var(--green);background:#0c2117}
+.nbcard h4{margin:0;font-size:15px}.nbcard p{margin:0;font-size:13px;color:var(--muted)}
+.nbsteps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.nbstep{padding:5px 10px;border-radius:20px;font-size:12.5px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.nbstep.on{border-color:var(--blue);color:#fff;background:#0c2a44}.nbstep.ok{border-color:var(--green);color:#4ade80;background:#0c2317}
+.envstack{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.envlayer{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);border-left:5px solid var(--c,var(--blue));background:var(--panel2)}
+.envlayer b{font-family:var(--mono);font-size:13px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{text-align:left;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-size:13.5px;min-height:46px}
+.mitem.sel{border-color:var(--blue);background:#0c2d48;color:#fff}
+.mitem.matched{border-color:var(--green);background:#0d261a;color:#4ade80;opacity:.75;cursor:default}
+.mitem.bad{border-color:var(--red);background:#2c1010}
+.ositowerbtn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 12px;margin:4px 0;border-radius:8px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--panel2);text-align:left}
+.ositowerbtn.sel{background:#0c2d48;border-color:var(--blue)}.ositowerbtn.ok{background:#0d261a;border-color:var(--green)}.ositowerbtn.bad{background:#2c1010;border-color:var(--red)}
+.hopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:10px 0}
+.hoptog{padding:9px 8px;border-radius:8px;border:1px solid var(--line2);background:#0b1620;text-align:center;font-size:13px}
+.hoptog.on{background:#0c2d48;border-color:var(--blue);color:#fff;font-weight:700}
+.hoptog.ok{background:#0d261a;border-color:var(--green);color:#4ade80}
+.hoptog.bad{background:#2c1010;border-color:var(--red);color:#fca5a5}
+@media (max-width:720px){
+  .v6bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v6numline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .matchgrid{grid-template-columns:1fr 1fr;gap:6px}
+  .mitem{padding:8px;font-size:12.5px}
+}
+
 </style>
 </head>
 <body>
@@ -3994,6 +4055,1336 @@ VIEWS.splitter=function(){$('#main').innerHTML=`${modHead('swap','Subnet Splitte
 TRACK.splitter=()=>'Subnet Splitter';
 /* ================= v5: Subnet Splitter (ported from /workspace/subnet-splitter, generated by port_splitter.py – do not edit) ================= */
 const SS_HTML="<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Subnet Splitter – learn IPv4 subnetting by playing<\/title>\n<style>\n:root{--bg:#f6f7fb;--card:#fff;--ink:#17202e;--mute:#566074;--line:#d9deea;--net:#2f6fed;--bc:#e8890c;--use:#1fa971;--borrow:#a855f7;--host:#38bdf8;--fix:#8a94a6;--good:#0f8a52;--bad:#c73a3a;--accent:#2f6fed;--chip:#eef1f8}\n@media(prefers-color-scheme:dark){:root{--bg:#10141c;--card:#1a202c;--ink:#e8ecf4;--mute:#a0abc0;--line:#2d3647;--net:#5b93ff;--bc:#f5a43a;--use:#35c98d;--borrow:#c084fc;--host:#5fc8f5;--fix:#6d778c;--good:#47d392;--bad:#ff7a7a;--accent:#5b93ff;--chip:#232b3a}}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\n.wrap{max-width:980px;margin:0 auto;padding:12px}\nh1{font-size:1.6rem;margin:8px 0 4px}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:12px 0 6px}\np{margin:6px 0}.mute{color:var(--mute)}.small{font-size:.88rem}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}\nnav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}\nnav a,.chip,button{font:inherit}\nnav a{color:var(--ink);text-decoration:none;background:var(--chip);border-radius:999px;padding:6px 12px;font-size:.9rem}\nbutton{cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px}\nbutton:hover:not(:disabled){border-color:var(--accent)}\nbutton.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}\nbutton.on{background:var(--accent);color:#fff;border-color:var(--accent)}\nbutton:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\ninput[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}\nlabel.f{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute);gap:2px}\n.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;margin:8px 0}\n.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}\n#bar{position:relative;height:96px;border-radius:10px;overflow:hidden;background:var(--chip)}\n.blk{position:absolute;top:0;bottom:0;border:1px solid var(--card);border-radius:6px;overflow:hidden;cursor:pointer;display:flex;background:rgba(31,169,113,.30);transition:left .55s ease,width .55s ease,outline-color .2s;padding:0;min-height:0;outline:3px solid transparent;outline-offset:-3px;text-align:center}\n.blk:hover{outline-color:var(--accent)}\n.blk.sel{outline-color:var(--ink)}\n.blk .n{flex:0 0 auto;background:var(--net);min-width:2px}\n.blk .u{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.78rem;line-height:1.15;min-width:0;overflow:hidden;color:var(--ink)}\n.blk .b{flex:0 0 auto;background:var(--bc);min-width:2px}\n.blk .u b{font-size:.9rem}\n#ruler{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin-top:4px;font-family:ui-monospace,Consolas,monospace}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}\n.kv{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}\n.kv .k{font-size:.78rem;color:var(--mute)}.kv .v{font-family:ui-monospace,Consolas,monospace;font-size:1.02rem;word-break:break-all}\n.kv.net{border-left:6px solid var(--net)}.kv.bc{border-left:6px solid var(--bc)}.kv.use{border-left:6px solid var(--use)}.kv.oth{border-left:6px solid var(--fix)}\n.octs{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center}\n.oct{text-align:center}\n.bits{display:flex;gap:2px}\n.bit{width:clamp(14px,4.2vw,24px);height:clamp(24px,6vw,32px);display:flex;align-items:center;justify-content:center;border-radius:5px;font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#fff;font-size:.95rem}\n.bit.fixed{background:var(--fix)}.bit.borrowed{background:var(--borrow)}.bit.host{background:var(--host);color:#06324a}\n.bit.m{height:20px;font-size:.75rem;font-weight:500;opacity:.9}\n.dec{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;margin-top:2px}\n.lbl{font-size:.8rem;color:var(--mute);text-align:center;margin:6px 0 2px}\n.formula{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;overflow-wrap:anywhere}\n.formula .a{color:var(--borrow);font-weight:700}.formula .h{color:var(--host);font-weight:700}.formula .r{font-weight:700}\n.callout{border-left:5px solid var(--accent);background:var(--bg);padding:8px 12px;border-radius:8px;margin:10px 0}\n.callout.warn{border-left-color:var(--bc)}\nol.steps{padding-left:22px}ol.steps li{margin:8px 0}\ndetails{margin:6px 0}summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}\ntable{border-collapse:collapse;width:100%;font-family:ui-monospace,Consolas,monospace;font-size:.88rem}\nth,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}\n.tscroll{overflow-x:auto;max-height:420px;overflow-y:auto}\n.score{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}\n.score div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}\n.score b{display:block;font-size:1.3rem}.score span{font-size:.75rem;color:var(--mute)}\n.q{font-size:1.08rem;margin:10px 0}\n.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}\n.opts button{font-family:ui-monospace,Consolas,monospace}\nbutton.right{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}\nbutton.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}\n.fb{border-radius:10px;padding:10px 12px;margin:10px 0;border:2px solid var(--line)}\n.fb.ok{border-color:var(--good)}.fb.no{border-color:var(--bad)}\n.fb h4{margin:0 0 4px}.fb ol{margin:4px 0 0;padding-left:20px}\n.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}\n.finds input{width:100%;font-family:ui-monospace,Consolas,monospace}\n.finds .good input{border-color:var(--good)}.finds .bad input{border-color:var(--bad)}\n.clickrow{margin:8px 0}.clickrow .cap{font-size:.8rem;color:var(--mute);font-family:ui-monospace,Consolas,monospace}\n.cbar{display:flex;gap:3px;margin-top:2px}\n.cbar button{flex:1 1 0;min-width:0;padding:2px;min-height:52px;font-size:.78rem;border-radius:6px;background:rgba(31,169,113,.28);line-height:1.15}\n.cbar button.right{background:rgba(31,169,113,.8);color:#fff}\n.tag{font-size:.8rem;color:var(--mute)}\n.seg{display:inline-flex;flex-wrap:wrap;gap:6px}\n\n/* ---- Packet Quest theme override ---- */\n:root{--bg:#0a1016;--card:#0f1820;--ink:#d8e4ec;--mute:#8aa3b4;--line:#203345;--net:#38bdf8;--bc:#f59e0b;--use:#22c55e;--borrow:#a78bfa;--host:#22d3ee;--fix:#4b5d70;--good:#22c55e;--bad:#ef4444;--accent:#22c55e;--chip:#142130}\nhtml,body{background:transparent!important;color-scheme:dark;overflow:hidden}\nbody{font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,\"Segoe UI\",Roboto,Inter,Ubuntu,Arial,sans-serif}\n.wrap{max-width:none;padding:0}.wrap>h1,.wrap>h1+p.mute{display:none}\n.card{border-radius:12px;background:#0f1820}\nbutton.primary,button.on{color:#06210f}\nnav a{border:1px solid var(--line)}\ncode,.kv .v,table,#ruler,.formula{font-family:ui-monospace,\"SF Mono\",Menlo,\"DejaVu Sans Mono\",Consolas,monospace}\n@media (hover:hover) and (pointer:fine){nav a:hover{border-color:var(--accent)}}\n<\/style>\n<\/head>\n<body><script>(function(){\nfunction post(m){try{parent.postMessage(Object.assign({pqss:1},m),'*')}catch(e){}}\nfunction h(){post({h:Math.ceil(document.documentElement.scrollHeight)})}\nif(window.ResizeObserver)new ResizeObserver(h).observe(document.body);window.addEventListener('load',h);setTimeout(h,60);setInterval(h,1500);\nElement.prototype.scrollIntoView=function(){var r=this.getBoundingClientRect();post({scroll:r.top+window.scrollY})};\ndocument.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView()}},true);\nwindow.__pqAnswer=function(ok){post({ans:ok?1:0})};\n})();<\/script>\n<div class=\"wrap\">\n<h1>Subnet Splitter<\/h1>\n<p class=\"mute\">Learn IPv4 subnetting by playing. One idea per box. Start at the top and press <b>Split<\/b>.<\/p>\n<nav>\n<a href=\"#s-split\">1 Split<\/a><a href=\"#s-bits\">2 Bits<\/a><a href=\"#s-form\">3 Formulas<\/a><a href=\"#s-help\">4 Need…<\/a><a href=\"#s-steps\">5 How to<\/a><a href=\"#s-walk\">6 Lab 11.5.5<\/a><a href=\"#s-play\">7 Play<\/a><a href=\"#s-table\">8 All subnets<\/a>\n<\/nav>\n\n<section class=\"card\" id=\"s-split\">\n<h2>1 · Split the network<\/h2>\n<p class=\"small mute\">The bar is the whole network. Each <b>Split<\/b> borrows one bit and cuts every block in half. Tap a block to look inside it.<\/p>\n<div class=\"row\" style=\"margin-bottom:8px\">\n<label class=\"f\">Starting network<input type=\"text\" id=\"baseIp\" value=\"192.168.0.0\" inputmode=\"decimal\" style=\"width:160px\" aria-label=\"Starting network address\"><\/label>\n<label class=\"f\">Prefix<select id=\"basePre\" aria-label=\"Starting prefix\"><\/select><\/label>\n<button id=\"baseApply\">Use this<\/button>\n<button id=\"baseLab\">Lab 11.5.5: 192.168.0.0/24<\/button>\n<\/div>\n<div id=\"baseMsg\" class=\"small mute\" aria-live=\"polite\"><\/div>\n<div class=\"row\" style=\"margin:10px 0\">\n<button class=\"primary\" id=\"btnSplit\">Split ✂ (borrow 1 bit)<\/button>\n<button id=\"btnMerge\">Merge ⇄ (give 1 back)<\/button>\n<span id=\"prefixRow\" class=\"seg\" role=\"group\" aria-label=\"Choose prefix\"><\/span>\n<\/div>\n<div id=\"bar\" aria-label=\"Network bar\"><\/div>\n<div id=\"ruler\"><\/div>\n<div id=\"barNote\" class=\"small mute\"><\/div>\n<div class=\"legend\">\n<span><i class=\"sw\" style=\"background:var(--net)\"><\/i>Network address (first address, can't be used)<\/span>\n<span><i class=\"sw\" style=\"background:rgba(31,169,113,.55)\"><\/i>Usable hosts<\/span>\n<span><i class=\"sw\" style=\"background:var(--bc)\"><\/i>Broadcast (last address, can't be used)<\/span>\n<\/div>\n<div id=\"detail\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-bits\">\n<h2>2 · Look at the bits<\/h2>\n<p class=\"small mute\">The prefix is just a count: <b>how many bits at the front are the network part<\/b>. Purple bits are the ones you borrowed. Blue bits are left for hosts.<\/p>\n<div class=\"row\" style=\"margin:6px 0\"><span class=\"small mute\">Show the<\/span>\n<div class=\"seg\" id=\"bitsMode\"><\/div><\/div>\n<div id=\"bits\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-form\">\n<h2>3 · The formulas, with your numbers<\/h2>\n<div id=\"formulas\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-help\">\n<h2>4 · \"I need…\" helper<\/h2>\n<p class=\"small mute\">Say what you need. It picks the prefix and shows its working. (Uses the starting network from box 1.)<\/p>\n<div class=\"row\">\n<div class=\"seg\" id=\"helpMode\"><\/div>\n<label class=\"f\"><span id=\"helpLbl\">Subnets needed<\/span><input type=\"number\" id=\"helpN\" min=\"1\" value=\"4\" style=\"width:120px\"><\/label>\n<\/div>\n<div id=\"helpOut\" aria-live=\"polite\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-steps\">\n<h2>5 · How to subnet: 5 steps<\/h2>\n<div id=\"steps5\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-walk\">\n<h2>6 · Lab 11.5.5 style walkthrough<\/h2>\n<p class=\"small mute\">Network 192.168.0.0/24, split into 4 subnets. Try each step in your head, then open the answer.<\/p>\n<div id=\"walk\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-play\">\n<h2>7 · Play<\/h2>\n<div class=\"score\" id=\"score\"><\/div>\n<div class=\"row\"><span class=\"small mute\">Game<\/span><div class=\"seg\" id=\"gameTabs\"><\/div><\/div>\n<div class=\"row\" style=\"margin-top:6px\"><span class=\"small mute\">Level<\/span><div class=\"seg\" id=\"diffTabs\"><\/div><\/div>\n<div id=\"game\"><\/div>\n<\/section>\n\n<section class=\"card\" id=\"s-table\">\n<h2>8 · All the subnets<\/h2>\n<div id=\"tableNote\" class=\"small mute\"><\/div>\n<div class=\"tscroll\" id=\"table\"><\/div>\n<\/section>\n<p class=\"small mute\" style=\"text-align:center\">Works offline. Nothing is sent anywhere. Built for CCNA ITN v7 practice.<\/p>\n<\/div>\n<script>\nvar Sub = (function () {\n  function ipToInt(s) {\n    var m = /^\\s*(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\s*$/.exec(String(s));\n    if (!m) return null;\n    var n = 0;\n    for (var i = 1; i <= 4; i++) { var o = +m[i]; if (o > 255) return null; n = n * 256 + o; }\n    return n;\n  }\n  function intToIp(n) { return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); }\n  function maskInt(p) { return p <= 0 ? 0 : ((0xFFFFFFFF << (32 - p)) >>> 0); }\n  function maskStr(p) { return intToIp(maskInt(p)); }\n  function pow2(n) { return Math.pow(2, n); }\n  function info(ip, p) {\n    var net = (ip & maskInt(p)) >>> 0;\n    var size = pow2(32 - p);\n    var bc = net + size - 1, first, last, usable;\n    if (p >= 32) { first = last = net; usable = 1; }\n    else if (p === 31) { first = net; last = bc; usable = 2; }\n    else { first = net + 1; last = bc - 1; usable = size - 2; }\n    return { net: net, bc: bc, first: first, last: last, size: size, usable: usable, p: p };\n  }\n  function parseCidr(s) {\n    var m = /^\\s*([\\d.]+)\\s*(?:\\/\\s*(\\d{1,2}))?\\s*$/.exec(String(s));\n    if (!m) return null;\n    var ip = ipToInt(m[1]);\n    if (ip === null) return null;\n    return { ip: ip, p: m[2] === undefined ? null : +m[2] };\n  }\n  function octet(n, k) { return (n >>> (8 * (3 - k))) & 255; }\n  function interestingOctet(p) { return Math.floor((p - 1) / 8); }\n  var OCT = ['first', 'second', 'third', 'last'];\n  function bitsForSubnets(n) { var b = 0; while (pow2(b) < n) b++; return b; }\n  function hostBitsForHosts(h) { var hb = 2; while (pow2(hb) - 2 < h) hb++; return hb; }\n\n  // base = {net, p0}; block i at prefix p\n  function blockAt(base, p, i) { return info(base.net + i * pow2(32 - p), p); }\n  function blockIndex(base, p, ip) { return Math.floor((ip - base.net) / pow2(32 - p)); }\n  function makeBase(ip, p0) { return { net: (ip & maskInt(p0)) >>> 0, p0: p0 }; }\n\n  // ---- helper (need X subnets / Y hosts)\n  function helperSubnets(base, n) {\n    var L = [];\n    if (!(n >= 1) || n !== Math.floor(n)) return { ok: false, lines: ['Type a whole number of subnets, 1 or more.'] };\n    var b = bitsForSubnets(n), p = base.p0 + b;\n    for (var t = 0; t <= b; t++) {\n      L.push('Borrow ' + t + ' bit' + (t === 1 ? '' : 's') + ': 2^' + t + ' = ' + pow2(t) + ' subnet' + (pow2(t)===1?'':'s') + (pow2(t) >= n ? ' — enough' : ' — not enough') + '.');\n    }\n    if (p > 30) return { ok: false, b: b, p: p, lines: L.concat(['That would need /' + p + ', which leaves no room for hosts. The most you can split into from /' + base.p0 + ' is 2^' + (30 - base.p0) + ' = ' + pow2(30 - base.p0) + ' subnets (/30).']) };\n    var hb = 32 - p;\n    L.push('New prefix = /' + base.p0 + ' + ' + b + ' = /' + p + '. Host bits left: 32 − ' + p + ' = ' + hb + '.');\n    L.push('Each subnet: 2^' + hb + ' = ' + pow2(hb) + ' addresses, ' + (pow2(hb) - 2) + ' usable hosts.');\n    if (pow2(b) > n) L.push('You get ' + pow2(b) + ' subnets, so ' + (pow2(b) - n) + ' spare for later.');\n    return { ok: true, b: b, p: p, lines: L };\n  }\n  function helperHosts(base, h) {\n    var L = [];\n    if (!(h >= 1) || h !== Math.floor(h)) return { ok: false, lines: ['Type a whole number of hosts, 1 or more.'] };\n    var hb = hostBitsForHosts(h), p = 32 - hb;\n    for (var t = 2; t <= hb; t++) {\n      L.push(t + ' host bits: 2^' + t + ' − 2 = ' + (pow2(t) - 2) + ' usable' + (pow2(t) - 2 >= h ? ' — enough' : ' — not enough') + '.');\n    }\n    if (p < base.p0) return { ok: false, hb: hb, p: p, lines: L.concat(['That needs /' + p + ' or bigger blocks, but your network is only /' + base.p0 + ', so it cannot hold a block that large.']) };\n    L.push('Prefix = 32 − ' + hb + ' = /' + p + '.');\n    var b = p - base.p0;\n    L.push('From /' + base.p0 + ' that borrows ' + b + ' bit' + (b === 1 ? '' : 's') + ', giving 2^' + b + ' = ' + pow2(b) + ' subnets.');\n    return { ok: true, hb: hb, p: p, b: b, lines: L };\n  }\n\n  // ---- random helpers\n  function rint(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }\n  function pick(r, arr) { return arr[Math.floor(r() * arr.length)]; }\n  function shuffle(r, arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }\n  function randomBase24(r) {\n    var kind = rint(r, 0, 2);\n    if (kind === 0) return ipToInt('192.168.' + rint(r, 0, 255) + '.0');\n    if (kind === 1) return ipToInt('10.' + rint(r, 0, 255) + '.' + rint(r, 0, 255) + '.0');\n    return ipToInt('172.' + rint(r, 16, 31) + '.' + rint(r, 0, 255) + '.0');\n  }\n\n  function stepLines(p, host) {\n    // explain \"which block is this value in\"\n    var k = interestingOctet(p), size = pow2(32 - p), s = size / pow2(8 * (3 - k));\n    var v = octet(host, k), blocks = Math.floor(v / s), start = blocks * s;\n    var L = [];\n    L.push('Host bits = 32 − ' + p + ' = ' + (32 - p) + ', so block size = 2^' + (32 - p) + ' = ' + size + ' addresses.');\n    if (k === 3) L.push('In the last octet the blocks start at multiples of ' + s + ': 0, ' + s + ', ' + (2 * s) + ', ' + (3 * s) + '…');\n    else L.push('The split happens in the ' + OCT[k] + ' octet, where blocks step by ' + s + ' (0, ' + s + ', ' + (2 * s) + '…), each covering ' + size + ' addresses.');\n    L.push('The ' + OCT[k] + ' octet of the address is ' + v + '. ' + v + ' ÷ ' + s + ' = ' + (v / s).toFixed(2).replace(/\\.00$/, '') + ' → ' + blocks + ' whole block' + (blocks === 1 ? '' : 's') + ' → ' + blocks + ' × ' + s + ' = ' + start + '.');\n    return { lines: L, k: k, s: s, v: v, start: start };\n  }\n\n  // ---- Game (a): which subnet is this host in?\n  function genWhich(diff, r) {\n    r = r || Math.random;\n    var base24 = randomBase24(r), base, p;\n    if (diff === 'easy') p = pick(r, [25, 26]);\n    else if (diff === 'medium') p = pick(r, [26, 27, 28]);\n    else p = pick(r, [29, 30, 20, 21, 22, 19]);\n    if (p <= 24) {\n      var b16 = (base24 & 0xFFFF0000) >>> 0;\n      base = makeBase(b16, 16);\n    } else base = makeBase(base24, 24);\n    var span = pow2(32 - base.p0);\n    var host = base.net + rint(r, 0, span - 1);\n    var inf0 = info(host, p);\n    // avoid host being the network/broadcast address itself\n    if (host === inf0.net || host === inf0.bc) host = inf0.net + rint(r, 1, inf0.size - 2);\n    var inf = info(host, p), size = inf.size;\n    var cand = [];\n    [-3, -2, -1, 1, 2, 3].forEach(function (k) { var v = inf.net + k * size; if (v >= 0 && v < 4294967296) cand.push(v); });\n    cand.push(info(host, p + 1).net === inf.net ? info(host, p + 1).bc + 1 : info(host, p + 1).net);\n    cand.push(info(host, p - 1).net);\n    cand = cand.filter(function (v, i) { return v !== inf.net && cand.indexOf(v) === i && info(v, p).net === v; });\n    var wrong = shuffle(r, cand).slice(0, 3);\n    var options = shuffle(r, [inf.net].concat(wrong));\n    var sl = stepLines(p, host);\n    var lines = sl.lines.concat(['So the host is in ' + intToIp(inf.net) + '/' + p + ', which runs ' + intToIp(inf.first) + ' to ' + intToIp(inf.last) + ' (broadcast ' + intToIp(inf.bc) + ').']);\n    return { game: 'which', base: base, p: p, host: host, correct: inf.net, options: options, lines: lines, answerInfo: inf };\n  }\n\n  // ---- Game (b): find network / broadcast / first / last\n  function genFind(diff, r) {\n    r = r || Math.random;\n    var p;\n    if (diff === 'easy') p = pick(r, [25, 26, 27]);\n    else if (diff === 'medium') p = pick(r, [26, 27, 28, 29, 30]);\n    else p = pick(r, [17, 18, 19, 20, 21, 22, 23, 25, 27, 29]);\n    var first = pick(r, [192, 172, 10]);\n    var ip;\n    if (first === 192) ip = ipToInt('192.168.' + rint(r, 0, 255) + '.' + rint(r, 1, 254));\n    else if (first === 172) ip = ipToInt('172.' + rint(r, 16, 31) + '.' + rint(r, 0, 255) + '.' + rint(r, 1, 254));\n    else ip = ipToInt('10.' + rint(r, 0, 255) + '.' + rint(r, 0, 255) + '.' + rint(r, 1, 254));\n    var inf = info(ip, p);\n    if (ip === inf.net || ip === inf.bc) { ip = inf.first + Math.floor((inf.last - inf.first) / 2); inf = info(ip, p); }\n    var sl = stepLines(p, ip), k = sl.k;\n    var lines = sl.lines.slice();\n    lines.push('Network = the start of the block: ' + intToIp(inf.net) + '.');\n    lines.push('Broadcast = last address of the block = network + ' + inf.size + ' − 1 = ' + intToIp(inf.bc) + '. (Quick way: the next network starts at ' + intToIp(inf.bc + 1) + ', so take one off.)');\n    lines.push('First usable = network + 1 = ' + intToIp(inf.first) + '. Last usable = broadcast − 1 = ' + intToIp(inf.last) + '.');\n    lines.push('Usable hosts = ' + inf.size + ' − 2 = ' + inf.usable + '.');\n    return { game: 'find', ip: ip, p: p, info: inf, lines: lines };\n  }\n  function checkFind(q, ans) {\n    var keys = ['net', 'first', 'last', 'bc'], res = {}, all = true;\n    keys.forEach(function (k) { var v = ipToInt(ans[k] || ''); res[k] = v !== null && v === q.info[k]; if (!res[k]) all = false; });\n    return { res: res, all: all };\n  }\n\n  // ---- Game (c): bits to borrow\n  function genBits(diff, r) {\n    r = r || Math.random;\n    var base = makeBase(ipToInt('192.168.0.0'), 24), kind = r() < 0.5 ? 'subnets' : 'hosts';\n    if (kind === 'subnets') {\n      var n;\n      if (diff === 'easy') n = pick(r, [2, 4, 8]);\n      else if (diff === 'medium') n = pick(r, [3, 5, 6, 7, 10, 12, 15, 16]);\n      else n = pick(r, [17, 20, 31, 32, 33, 40, 50, 60, 63, 64]);\n      var h = helperSubnets(base, n);\n      var L = ['You need ' + n + ' subnets. Each borrowed bit doubles the count, so find the smallest 2^b that is at least ' + n + '.'].concat(h.lines.slice(0, h.b + 1));\n      L.push('So borrow ' + h.b + ' bit' + (h.b === 1 ? '' : 's') + ' (/24 → /' + h.p + ').');\n      return { game: 'bits', kind: kind, n: n, correct: h.b, answerLabel: String(h.b), lines: L, options: [1, 2, 3, 4, 5, 6].map(String), prompt: 'Network 192.168.0.0/24. You need ' + n + ' subnets. How many bits do you borrow?' };\n    }\n    var p = pick(r, [25, 26, 27, 28, 29, 30]);\n    var u = pow2(32 - p) - 2, lower = pow2(32 - p - 1) - 2, H;\n    if (lower < 1) lower = 0;\n    if (diff === 'easy') H = Math.max(lower + 1, Math.round((lower + 1 + u) / 2));\n    else if (diff === 'medium') H = rint(r, lower + 1, u);\n    else H = pick(r, [lower + 1, u]);\n    H = Math.max(1, H);\n    var hh = helperHosts(base, H);\n    var L2 = ['You need ' + H + ' usable hosts per subnet. Hosts = 2^(host bits) − 2, so find the smallest host-bit count that is big enough.'].concat(hh.lines.slice(0, hh.hb - 1));\n    L2.push('So the prefix is /' + hh.p + ' (host bits ' + hh.hb + '), which means borrowing ' + hh.b + ' bit' + (hh.b === 1 ? '' : 's') + ' from the /24.');\n    return { game: 'bits', kind: kind, n: H, correct: hh.p, answerLabel: '/' + hh.p, lines: L2, options: ['/25', '/26', '/27', '/28', '/29', '/30'], prompt: 'Network 192.168.0.0/24. Each subnet needs ' + H + ' usable host' + (H === 1 ? '' : 's') + '. Which prefix do you pick?' };\n  }\n\n  // ---- Game (d): click the block\n  function genClick(diff, r) {\n    r = r || Math.random;\n    var p = diff === 'easy' ? pick(r, [25, 26]) : diff === 'medium' ? pick(r, [27, 28]) : pick(r, [29, 30]);\n    var base = makeBase(randomBase24(r), 24);\n    var host = base.net + rint(r, 0, 255);\n    var inf0 = info(host, p);\n    if (host === inf0.net || host === inf0.bc) host = inf0.net + rint(r, 1, inf0.size - 2);\n    var idx = blockIndex(base, p, host), inf = info(host, p);\n    var sl = stepLines(p, host);\n    var lines = sl.lines.concat(['That is block number ' + (idx + 1) + ' (counting from 1): ' + intToIp(inf.net) + ' to ' + intToIp(inf.bc) + '.']);\n    return { game: 'click', base: base, p: p, host: host, idx: idx, count: pow2(p - 24), lines: lines, answerInfo: inf, size: inf.size };\n  }\n\n  return { ipToInt: ipToInt, intToIp: intToIp, maskInt: maskInt, maskStr: maskStr, info: info, parseCidr: parseCidr, octet: octet, interestingOctet: interestingOctet, bitsForSubnets: bitsForSubnets, hostBitsForHosts: hostBitsForHosts, blockAt: blockAt, blockIndex: blockIndex, makeBase: makeBase, helperSubnets: helperSubnets, helperHosts: helperHosts, genWhich: genWhich, genFind: genFind, checkFind: checkFind, genBits: genBits, genClick: genClick, pow2: pow2 };\n})();\n\n\n<\/script>\n<script>\n(function(){\nvar S=Sub,pow2=S.pow2;\nvar $=function(id){return document.getElementById(id)};\nfunction esc(t){return String(t).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}\nfunction fmt(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')}\nvar ST={base:S.makeBase(S.ipToInt('192.168.0.0'),24),p:24,sel:0,bitsMode:'net',helpMode:'subnets',diff:'easy',game:'which',score:0,streak:0,best:0,right:0,total:0,q:null,answered:false,pick:null,fb:null};\ntry{var sv=JSON.parse(localStorage.getItem('subnetSplitter.v1')||'{}');ST.best=sv.best||0;ST.score=sv.score||0;ST.right=sv.right||0;ST.total=sv.total||0}catch(e){}\nfunction save(){try{localStorage.setItem('subnetSplitter.v1',JSON.stringify({best:ST.best,score:ST.score,right:ST.right,total:ST.total}))}catch(e){}}\nvar SHOW=32;\nfunction count(){return pow2(ST.p-ST.base.p0)}\nfunction shown(){var n=count();return n>64?SHOW:n}\nfunction blk(i){return S.blockAt(ST.base,ST.p,i)}\nfunction ip(n){return S.intToIp(n)}\n\n/* ---------- prefix controls ---------- */\nfunction renderPrefix(){\n var h='';for(var p=ST.base.p0;p<=30;p++)h+='<button class=\"'+(p===ST.p?'on':'')+'\" data-act=\"pre\" data-p=\"'+p+'\" aria-pressed=\"'+(p===ST.p)+'\">/'+p+'<\/button>';\n $('prefixRow').innerHTML=h;\n $('btnSplit').disabled=ST.p>=30;$('btnMerge').disabled=ST.p<=ST.base.p0;\n}\n/* ---------- bar ---------- */\nfunction drawBar(oldP,oldShown){\n var bar=$('bar'),N=count(),n=shown(),W=bar.clientWidth||600;\n bar.innerHTML='';\n var r=oldP!=null?Math.pow(2,ST.p-oldP):1;\n var els=[];\n for(var i=0;i<n;i++){\n  var inf=blk(i),b=document.createElement('button');\n  b.className='blk'+(i===ST.sel?' sel':'');b.setAttribute('data-act','sel');b.setAttribute('data-i',i);\n  b.setAttribute('aria-label','Block '+(i+1)+': network '+ip(inf.net)+' to broadcast '+ip(inf.bc));\n  var wpx=W/n,np=100/inf.size;\n  var txt='';\n  if(wpx>=18)txt='<b>'+(i+1)+'<\/b>';\n  if(wpx>=64&&ST.p>=ST.base.p0){var low=ip(inf.net).split('.');txt+='<span>'+(ST.p>=25||ST.base.p0>=24?'.'+low[3]:ip(inf.net).replace(/\\.0$/,''))+'<\/span>'}\n  b.innerHTML='<span class=\"n\" style=\"width:'+np+'%\"><\/span><span class=\"u\">'+txt+'<\/span><span class=\"b\" style=\"width:'+np+'%\"><\/span>';\n  var fl=i/n*100,fw=100/n;\n  if(oldP!=null&&oldP!==ST.p){\n   if(ST.p>oldP){var par=Math.floor(i/r);b.style.left=(par/oldShown*100)+'%';b.style.width=(100/oldShown)+'%'}\n   else{b.style.left=fl+'%';b.style.width=(100/oldShown)+'%'}\n  }else{b.style.left=fl+'%';b.style.width=fw+'%'}\n  b._l=fl;b._w=fw;els.push(b);bar.appendChild(b);\n }\n if(oldP!=null&&oldP!==ST.p){void bar.offsetWidth;els.forEach(function(b){b.style.left=b._l+'%';b.style.width=b._w+'%'})}\n var f=blk(0),l=blk(n-1);\n $('ruler').innerHTML='<span>'+ip(f.net)+'<\/span><span>'+ip(l.bc)+'<\/span>';\n $('barNote').textContent=N>64?'That is '+fmt(N)+' blocks, too many to draw. Showing the first '+n+'. The table in box 8 lists them too.':N+' block'+(N===1?'':'s')+' of '+fmt(pow2(32-ST.p))+' addresses each.';\n}\nfunction renderDetail(){\n var i=Math.min(ST.sel,count()-1),inf=blk(i);ST.sel=i;\n var note=ST.p===31?'':'';\n $('detail').innerHTML='<h3>Inside block '+(i+1)+' of '+fmt(count())+' <span class=\"tag\">(/'+ST.p+')<\/span><\/h3><div class=\"grid\">'\n +'<div class=\"kv net\"><div class=\"k\">Network address<\/div><div class=\"v\">'+ip(inf.net)+'<\/div><\/div>'\n +'<div class=\"kv use\"><div class=\"k\">First usable<\/div><div class=\"v\">'+ip(inf.first)+'<\/div><\/div>'\n +'<div class=\"kv use\"><div class=\"k\">Last usable<\/div><div class=\"v\">'+ip(inf.last)+'<\/div><\/div>'\n +'<div class=\"kv bc\"><div class=\"k\">Broadcast<\/div><div class=\"v\">'+ip(inf.bc)+'<\/div><\/div>'\n +'<div class=\"kv oth\"><div class=\"k\">Block size (a count of addresses)<\/div><div class=\"v\">'+fmt(inf.size)+'<\/div><\/div>'\n +'<div class=\"kv oth\"><div class=\"k\">Usable hosts<\/div><div class=\"v\">'+fmt(inf.usable)+'<\/div><\/div><\/div>'\n +'<div class=\"callout warn small\"><b>Block size is a count, not an address.<\/b> \"64\" means 64 addresses in the block. It is not the address .64.<\/div>';\n}\n/* ---------- bits ---------- */\nfunction bitCells(val,from,p0,p,mask){\n var h='';for(var b=0;b<8;b++){var pos=from+b;var cls=pos<p0?'fixed':pos<p?'borrowed':'host';var bit=mask?(pos<p?1:0):((val>>>(7-b))&1);h+='<div class=\"bit '+(mask?cls+' m':cls)+'\">'+bit+'<\/div>'}\n return h;\n}\nfunction renderBits(){\n var inf=blk(ST.sel),addr=ST.bitsMode==='net'?inf.net:inf.bc,p=ST.p,p0=ST.base.p0,h='';\n h+='<div class=\"lbl\">Address ('+(ST.bitsMode==='net'?'network address':'broadcast address')+') of block '+(ST.sel+1)+'<\/div><div class=\"octs\">';\n for(var k=0;k<4;k++)h+='<div class=\"oct\"><div class=\"bits\">'+bitCells(S.octet(addr,k),k*8,p0,p,false)+'<\/div><div class=\"dec\">'+S.octet(addr,k)+'<\/div><\/div>';\n h+='<\/div><div class=\"lbl\">Mask: 1 = network part, 0 = host part<\/div><div class=\"octs\">';\n var m=S.maskInt(p);\n for(k=0;k<4;k++)h+='<div class=\"oct\"><div class=\"bits\">'+bitCells(0,k*8,p0,p,true)+'<\/div><div class=\"dec\">'+S.octet(m,k)+'<\/div><\/div>';\n h+='<\/div><div class=\"legend\" style=\"justify-content:center\"><span><i class=\"sw\" style=\"background:var(--fix)\"><\/i>Original network bits ('+p0+')<\/span><span><i class=\"sw\" style=\"background:var(--borrow)\"><\/i>Borrowed bits ('+(p-p0)+')<\/span><span><i class=\"sw\" style=\"background:var(--host)\"><\/i>Host bits ('+(32-p)+')<\/span><\/div>';\n h+='<div class=\"grid\"><div class=\"kv oth\"><div class=\"k\">Prefix<\/div><div class=\"v\">/'+p+' = '+p+' ones, then '+(32-p)+' zeros<\/div><\/div><div class=\"kv oth\"><div class=\"k\">Subnet mask<\/div><div class=\"v\">'+S.maskStr(p)+'<\/div><\/div>';\n var k2=S.interestingOctet(p),mo=S.octet(m,k2);\n if(p%8!==0)h+='<div class=\"kv oth\"><div class=\"k\">Magic number (256 − mask octet)<\/div><div class=\"v\">256 − '+mo+' = '+(256-mo)+'<\/div><\/div>';\n else h+='<div class=\"kv oth\"><div class=\"k\">Magic number<\/div><div class=\"v\">whole octets, no tricky octet<\/div><\/div>';\n h+='<\/div>';\n if(p%8!==0){var names=['first','second','third','last'];h+='<p class=\"small mute\">The magic number is the step size in the '+names[k2]+' octet: networks go up '+(256-mo)+' at a time. It equals the block size when the split is in the last octet.<\/p>'}\n h+='<p class=\"small mute\">Switch to the <b>broadcast<\/b> view: every host bit becomes 1. The network address has every host bit 0.<\/p>';\n $('bits').innerHTML=h;\n $('bitsMode').innerHTML=['net','bc'].map(function(v){return '<button class=\"'+(ST.bitsMode===v?'on':'')+'\" data-act=\"bm\" data-v=\"'+v+'\">'+(v==='net'?'network':'broadcast')+'<\/button>'}).join('');\n}\n/* ---------- formulas ---------- */\nfunction renderFormulas(){\n var p=ST.p,p0=ST.base.p0,b=p-p0,hb=32-p,sz=pow2(hb);\n var h='<p class=\"small mute\">Starting from /'+p0+' and now at /'+p+'.<\/p>';\n h+='<div class=\"formula\">Borrowed bits = '+p+' − '+p0+' = <span class=\"a\">'+b+'<\/span><\/div>';\n h+='<div class=\"formula\">Subnets = 2<sup class=\"a\">borrowed<\/sup> = 2<sup class=\"a\">'+b+'<\/sup> = <span class=\"r\">'+fmt(pow2(b))+'<\/span><\/div>';\n h+='<div class=\"formula\">Host bits = 32 − '+p+' = <span class=\"h\">'+hb+'<\/span><\/div>';\n h+='<div class=\"formula\">Addresses per subnet = 2<sup class=\"h\">host bits<\/sup> = 2<sup class=\"h\">'+hb+'<\/sup> = <span class=\"r\">'+fmt(sz)+'<\/span><\/div>';\n h+='<div class=\"formula\">Usable hosts = '+fmt(sz)+' − 2 = <span class=\"r\">'+fmt(sz-2)+'<\/span><\/div>';\n h+='<p><b>Why?<\/b> Each borrowed bit doubles the number of networks and halves the size of each one.<\/p>';\n h+='<p class=\"small mute\">The \"− 2\" is the network address and the broadcast address. Nobody can use them.<\/p>';\n h+='<details><summary>Why stop at /30? What about /31 and /32?<\/summary><p class=\"small\">A /30 has 4 addresses: 1 network, 2 usable, 1 broadcast. It is the smallest normal subnet. A /31 has only 2 addresses, so the classic formula 2 − 2 gives 0. In real life /31 is used on point-to-point router links (RFC 3021), using both addresses. A /32 is one single address, such as a loopback or a host route. CCNA questions normally treat /30 as the smallest.<\/p><\/details>';\n if(p===24&&p0===24)h+='<div class=\"callout small\">At /24 you have not borrowed anything: 1 network, 254 usable hosts. Press Split to start.<\/div>';\n $('formulas').innerHTML=h;\n}\n/* ---------- table ---------- */\nfunction renderTable(){\n var N=count(),m=Math.min(N,64),h='<table><thead><tr><th>#<\/th><th>Network<\/th><th>First<\/th><th>Last<\/th><th>Broadcast<\/th><\/tr><\/thead><tbody>';\n for(var i=0;i<m;i++){var x=blk(i);h+='<tr'+(i===ST.sel?' style=\"font-weight:700\"':'')+'><td>'+(i+1)+'<\/td><td>'+ip(x.net)+'<\/td><td>'+ip(x.first)+'<\/td><td>'+ip(x.last)+'<\/td><td>'+ip(x.bc)+'<\/td><\/tr>'}\n $('table').innerHTML=h+'<\/tbody><\/table>';\n $('tableNote').textContent=N>m?'Showing the first '+m+' of '+fmt(N)+' subnets.':N+' subnet'+(N===1?'':'s')+', each with '+fmt(pow2(32-ST.p)-2)+' usable hosts.';\n}\n/* ---------- steps ---------- */\nfunction renderSteps5(){\n var p=ST.p,p0=ST.base.p0,hb=32-p,sz=pow2(hb),k=S.interestingOctet(p),mo=S.octet(S.maskInt(p),k),f=blk(0),s=blk(Math.min(1,count()-1));\n var step=sz/pow2(8*(3-k));\n var h='<ol class=\"steps\">'\n +'<li><b>Read the prefix.<\/b> /'+p+' means the first '+p+' bits are the network. Host bits left: 32 − '+p+' = <b>'+hb+'<\/b>.<\/li>'\n +'<li><b>Count your subnets.<\/b> Borrowed bits = '+p+' − '+p0+' = '+(p-p0)+'. Subnets = 2<sup>'+(p-p0)+'<\/sup> = <b>'+fmt(pow2(p-p0))+'<\/b>.<\/li>'\n +'<li><b>Find the block size.<\/b> 2<sup>'+hb+'<\/sup> = <b>'+fmt(sz)+'<\/b> addresses'+(p%8!==0?' (magic number: 256 − '+mo+' = '+(256-mo)+')':'')+'. It is a count, not an address.<\/li>'\n +'<li><b>Count up in blocks.<\/b> Networks start at '+ip(f.net)+(count()>1?', then '+ip(s.net)+', and so on, '+step+' at a time in the '+['first','second','third','last'][k]+' octet':'')+'.<\/li>'\n +'<li><b>Mark the edges.<\/b> First address = network, last = broadcast. Usable = everything between: '+fmt(sz)+' − 2 = <b>'+fmt(sz-2)+'<\/b> hosts. Broadcast = next network − 1.<\/li><\/ol>'\n +'<p class=\"small mute\">These numbers follow the prefix you chose in box 1. Change it and they change.<\/p>';\n $('steps5').innerHTML=h;\n}\n/* ---------- helper ---------- */\nfunction renderHelper(){\n $('helpMode').innerHTML=['subnets','hosts'].map(function(v){return '<button class=\"'+(ST.helpMode===v?'on':'')+'\" data-act=\"hm\" data-v=\"'+v+'\">'+(v==='subnets'?'I need subnets':'I need hosts')+'<\/button>'}).join('');\n $('helpLbl').textContent=ST.helpMode==='subnets'?'Subnets needed':'Hosts needed per subnet';\n var n=parseFloat($('helpN').value),r=ST.helpMode==='subnets'?S.helperSubnets(ST.base,n):S.helperHosts(ST.base,n);\n var h='<ul>'+r.lines.map(function(l){return '<li>'+esc(l)+'<\/li>'}).join('')+'<\/ul>';\n if(r.ok)h+='<div class=\"callout\"><b>Pick /'+r.p+'.<\/b> <button class=\"primary\" data-act=\"useP\" data-p=\"'+r.p+'\">Show /'+r.p+' on the bar<\/button><\/div>';\n else h+='<div class=\"callout warn\">That does not fit in this network.<\/div>';\n $('helpOut').innerHTML=h;\n}\n/* ---------- walkthrough ---------- */\nfunction renderWalk(){\n var b=S.makeBase(S.ipToInt('192.168.0.0'),24),rows='';\n for(var i=0;i<4;i++){var x=S.blockAt(b,26,i);rows+='<tr><td>'+(i+1)+'<\/td><td>'+ip(x.net)+'/26<\/td><td>'+ip(x.first)+'<\/td><td>'+ip(x.last)+'<\/td><td>'+ip(x.bc)+'<\/td><\/tr>'}\n var h='<ol class=\"steps\">'\n +'<li><b>Where do we start?<\/b> 192.168.0.0/24. How many host bits? How many usable hosts?<details><summary>Show answer<\/summary>32 − 24 = 8 host bits. 2<sup>8<\/sup> = 256 addresses, 254 usable. It is 1 network, not subnetted yet.<\/details><\/li>'\n +'<li><b>We need 4 subnets. How many bits do we borrow?<\/b><details><summary>Show answer<\/summary>2<sup>1<\/sup> = 2 is too few. 2<sup>2<\/sup> = 4 is enough. Borrow <b>2 bits<\/b>: /24 + 2 = <b>/26<\/b>.<\/details><\/li>'\n +'<li><b>What is the mask and the block size?<\/b><details><summary>Show answer<\/summary>/26 = 255.255.255.192. Host bits = 6, so block size = 2<sup>6<\/sup> = <b>64 addresses<\/b> (and 256 − 192 = 64, the magic number).<\/details><\/li>'\n +'<li><b>Count up in 64s from 0. What are the four network addresses?<\/b><details><summary>Show answer<\/summary>192.168.0.<b>0<\/b>, .<b>64<\/b>, .<b>128<\/b>, .<b>192<\/b><\/details><\/li>'\n +'<li><b>Fill the table: first, last and broadcast for each.<\/b><details><summary>Show answer<\/summary><div class=\"tscroll\"><table><thead><tr><th>#<\/th><th>Network<\/th><th>First<\/th><th>Last<\/th><th>Broadcast<\/th><\/tr><\/thead><tbody>'+rows+'<\/tbody><\/table><\/div><p class=\"small\">Broadcast = next network − 1. First = network + 1. Last = broadcast − 1.<\/p><\/details><\/li>'\n +'<li><b>How many hosts per subnet?<\/b><details><summary>Show answer<\/summary>64 − 2 = <b>62<\/b> usable hosts in each subnet.<\/details><\/li><\/ol>'\n +'<button class=\"primary\" data-act=\"lab\">Watch it on the bar ✂<\/button><p class=\"small mute\">I have written this from the lab\\'s starting network and the 4-subnet idea. Your lab sheet may ask for a different number of subnets, so use box 4 for any other number.<\/p>';\n $('walk').innerHTML=h;\n}\n/* ---------- scoreboard & games ---------- */\nfunction renderScore(){\n $('score').innerHTML='<div><b>'+ST.score+'<\/b><span>Score<\/span><\/div><div><b>'+ST.streak+'<\/b><span>Streak<\/span><\/div><div><b>'+ST.best+'<\/b><span>Best streak<\/span><\/div><div><b>'+(ST.total?Math.round(ST.right/ST.total*100)+'%':'–')+'<\/b><span>Correct<\/span><\/div>';\n var G=[['which','Which subnet?'],['find','Find the four'],['bits','Bits to borrow'],['click','Click the block']];\n $('gameTabs').innerHTML=G.map(function(g){return '<button class=\"'+(ST.game===g[0]?'on':'')+'\" data-act=\"game\" data-v=\"'+g[0]+'\">'+g[1]+'<\/button>'}).join('');\n $('diffTabs').innerHTML=['easy','medium','hard'].map(function(d){return '<button class=\"'+(ST.diff===d?'on':'')+'\" data-act=\"diff\" data-v=\"'+d+'\">'+d+'<\/button>'}).join('');\n}\nfunction newQ(){\n ST.answered=false;ST.pick=null;ST.fb=null;\n ST.q={which:S.genWhich,find:S.genFind,bits:S.genBits,click:S.genClick}[ST.game](ST.diff);\n renderGame();\n}\nfunction fbHtml(ok,lines,extra){\n return '<div class=\"fb '+(ok?'ok':'no')+'\" aria-live=\"polite\"><h4>'+(ok?'✓ Correct! +10':'✗ Not quite')+(extra?' '+esc(extra):'')+'<\/h4><ol>'+lines.map(function(l){return '<li>'+esc(l)+'<\/li>'}).join('')+'<\/ol><\/div><button class=\"primary\" data-act=\"next\">Next question →<\/button>';\n}\nfunction renderGame(){\n var q=ST.q,h='';\n if(!q){$('game').innerHTML='';return}\n if(q.game==='which'){\n  h+='<div class=\"q\">Network <b>'+ip(q.base.net)+'/'+q.base.p0+'<\/b> is split into <b>/'+q.p+'<\/b> subnets.<br>Which subnet is the host <b>'+ip(q.host)+'<\/b> in?<\/div><div class=\"opts\">';\n  q.options.forEach(function(o){var c='';if(ST.answered){if(o===q.correct)c='right';else if(o===ST.pick)c='wrong'}h+='<button class=\"'+c+'\" '+(ST.answered?'disabled':'')+' data-act=\"ans\" data-v=\"'+o+'\">'+ip(o)+'/'+q.p+(ST.answered&&o===q.correct?' ✓':'')+(ST.answered&&o===ST.pick&&o!==q.correct?' ✗':'')+'<\/button>'});\n  h+='<\/div>';\n }else if(q.game==='find'){\n  h+='<div class=\"q\">Host address: <b>'+ip(q.ip)+'/'+q.p+'<\/b><br><span class=\"small mute\">Mask '+S.maskStr(q.p)+'. Type the four addresses.<\/span><\/div><div class=\"finds\">';\n  [['net','Network address'],['first','First usable'],['last','Last usable'],['bc','Broadcast']].forEach(function(f){\n   var cl='';if(ST.fb)cl=ST.fb.res[f[0]]?'good':'bad';\n   h+='<label class=\"f '+cl+'\">'+f[1]+(ST.fb?(ST.fb.res[f[0]]?' ✓':' ✗ → '+ip(q.info[f[0]])):'')+'<input type=\"text\" id=\"f_'+f[0]+'\" inputmode=\"decimal\" autocomplete=\"off\" '+(ST.answered?'disabled value=\"'+esc(ST.fb.ans[f[0]])+'\"':'')+' data-enter=\"chk\" placeholder=\"0.0.0.0\"><\/label>'});\n  h+='<\/div>';\n  if(!ST.answered)h+='<div class=\"row\" style=\"margin-top:8px\"><button class=\"primary\" data-act=\"chk\">Check<\/button><\/div>';\n }else if(q.game==='bits'){\n  h+='<div class=\"q\">'+esc(q.prompt)+'<\/div><div class=\"opts\">';\n  q.options.forEach(function(o){var c='';if(ST.answered){if(o===q.answerLabel)c='right';else if(o===ST.pick)c='wrong'}h+='<button class=\"'+c+'\" '+(ST.answered?'disabled':'')+' data-act=\"ans\" data-v=\"'+o+'\">'+o+(q.kind==='subnets'?(o==='1'?' bit':' bits'):'')+'<\/button>'});\n  h+='<\/div>';\n }else{\n  var per=16,rows=Math.ceil(q.count/per);\n  h+='<div class=\"q\">Click the block that contains <b>'+ip(q.host)+'<\/b>.<br><span class=\"small mute\">The /24 is split into <b>/'+q.p+'<\/b> blocks.'+(ST.diff!=='hard'?' Block size = '+q.size+'.':'')+'<\/span><\/div>';\n  for(var r=0;r<rows;r++){\n   var a=r*per,e=Math.min(q.count,a+per)-1;\n   h+='<div class=\"clickrow\"><div class=\"cap\">'+ip(S.blockAt(q.base,q.p,a).net)+' – '+ip(S.blockAt(q.base,q.p,e).bc)+'<\/div><div class=\"cbar\">';\n   for(var i=a;i<=e;i++){var c='';if(ST.answered){if(i===q.idx)c='right';else if(i===ST.pick)c='wrong'}\n    var lab='<b>'+(i+1)+'<\/b>'+(ST.diff==='easy'||(ST.answered&&i===q.idx)?'<br>.'+(i*q.size):'');\n    h+='<button class=\"'+c+'\" '+(ST.answered?'disabled':'')+' data-act=\"ans\" data-v=\"'+i+'\" aria-label=\"Block '+(i+1)+'\">'+lab+'<\/button>'}\n   h+='<\/div><\/div>';\n  }\n }\n if(ST.answered&&ST.fb)h+=fbHtml(ST.fb.ok,q.lines,ST.fb.extra);\n $('game').innerHTML=h;\n}\nfunction grade(ok,extra){\n ST.answered=true;ST.total++;\n if(window.__pqAnswer)window.__pqAnswer(ok);if(ok){ST.right++;ST.streak++;ST.score+=10;if(ST.streak>ST.best)ST.best=ST.streak}else ST.streak=0;\n var ms='';if(ok&&ST.streak>0&&ST.streak%5===0)ms=ST.streak+' in a row!';\n ST.fb=Object.assign(ST.fb||{},{ok:ok,extra:ms||extra});\n save();renderScore();renderGame();\n}\nfunction answer(v){\n if(ST.answered||!ST.q)return;var q=ST.q;\n if(q.game==='which'){ST.pick=+v;ST.fb={};grade(+v===q.correct)}\n else if(q.game==='bits'){ST.pick=v;ST.fb={};grade(v===q.answerLabel)}\n else if(q.game==='click'){ST.pick=+v;ST.fb={};grade(+v===q.idx)}\n}\nfunction checkFind(){\n if(ST.answered||!ST.q)return;var q=ST.q,ans={};['net','first','last','bc'].forEach(function(k){ans[k]=$('f_'+k).value});\n var c=S.checkFind(q,ans);ST.fb={res:c.res,ans:ans};grade(c.all);\n}\nfunction applyBase(ipStr,p){\n var v=S.ipToInt(ipStr);\n if(v===null){$('baseMsg').textContent='That is not a valid IPv4 address. Use four numbers 0–255 with dots, like 192.168.0.0.';return}\n var b=S.makeBase(v,p);ST.base=b;ST.p=p;ST.sel=0;\n $('baseIp').value=ip(b.net);$('basePre').value=String(p);\n $('baseMsg').textContent=(ip(v)!==ip(b.net)?'Host bits must be zero, so I used the network address ':'Using ')+ip(b.net)+'/'+p+' ('+fmt(pow2(32-p))+' addresses).';\n renderHelper();updateAll(null);\n}\nfunction setP(p,anim){\n p=Math.max(ST.base.p0,Math.min(30,p));if(p===ST.p)return;\n var oldP=ST.p,oldShown=shown();ST.p=p;ST.sel=0;\n updateAll(anim===false?null:oldP,oldShown);\n}\nfunction updateAll(oldP,oldShown){\n renderPrefix();drawBar(oldP,oldShown);renderDetail();renderBits();renderFormulas();renderSteps5();renderTable();\n}\n/* ---------- events ---------- */\ndocument.addEventListener('click',function(e){\n var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');\n if(a==='pre')setP(+t.getAttribute('data-p'));\n else if(a==='sel'){ST.sel=+t.getAttribute('data-i');Array.prototype.forEach.call($('bar').children,function(c){c.classList.toggle('sel',+c.getAttribute('data-i')===ST.sel)});renderDetail();renderBits();renderTable()}\n else if(a==='bm'){ST.bitsMode=t.getAttribute('data-v');renderBits()}\n else if(a==='hm'){ST.helpMode=t.getAttribute('data-v');$('helpN').value=ST.helpMode==='subnets'?4:60;renderHelper()}\n else if(a==='useP'){setP(+t.getAttribute('data-p'));$('s-split').scrollIntoView()}\n else if(a==='lab'){applyBase('192.168.0.0',24);setTimeout(function(){setP(26)},50);$('s-split').scrollIntoView()}\n else if(a==='game'){ST.game=t.getAttribute('data-v');renderScore();newQ()}\n else if(a==='diff'){ST.diff=t.getAttribute('data-v');renderScore();newQ()}\n else if(a==='ans')answer(t.getAttribute('data-v'));\n else if(a==='chk')checkFind();\n else if(a==='next')newQ();\n});\ndocument.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('data-enter')==='chk')checkFind()});\n$('btnSplit').onclick=function(){setP(ST.p+1)};\n$('btnMerge').onclick=function(){setP(ST.p-1)};\n$('baseApply').onclick=function(){applyBase($('baseIp').value,+$('basePre').value)};\n$('baseLab').onclick=function(){applyBase('192.168.0.0',24)};\n$('helpN').oninput=renderHelper;\nvar sel=$('basePre');for(var p=16;p<=30;p++){var o=document.createElement('option');o.value=p;o.textContent='/'+p;sel.appendChild(o)}sel.value='24';\nwindow.addEventListener('resize',function(){drawBar(null)});\nrenderScore();renderWalk();renderHelper();updateAll(null);newQ();\nwindow.__ST=ST;\n})();\n<\/script>\n<\/body>\n<\/html>\n";
+/* ================= v6: IPv4 Master Lab (Bit Lab, Table Matcher, Planning + 11.9.2, Worked Examples) ================= */
+function v6State(){
+  if(!S.v6||typeof S.v6!=='object')S.v6={};
+  const d={tablesDone:{},nb:{},devRight:0,devPlayed:0,trapsRight:0,osiInsp:0,osiDet:0,osiMatch:0,osiHop:0};
+  for(const k in d)if(S.v6[k]===undefined)S.v6[k]=d[k];
+  return S.v6;
+}
+
+/* ---------- IPv4 helpers for v6 ---------- */
+function v6IpClass(firstOctet){
+  if(firstOctet>=1&&firstOctet<=126)return {cls:'Class A',def:'/8 (255.0.0.0)',note:'Huge networks (1–126 in first octet).'};
+  if(firstOctet===127)return {cls:'Loopback',def:'/8 (127.0.0.0/8)',note:'Reserved for testing this device itself (localhost).'};
+  if(firstOctet>=128&&firstOctet<=191)return {cls:'Class B',def:'/16 (255.255.0.0)',note:'Medium-to-large networks (128–191).'};
+  if(firstOctet>=192&&firstOctet<=223)return {cls:'Class C',def:'/24 (255.255.255.0)',note:'Small networks (192–223).'};
+  if(firstOctet>=224&&firstOctet<=239)return {cls:'Class D (Multicast)',def:'No host mask',note:'Used for group multicast streams (224–239).'};
+  return {cls:'Class E (Experimental)',def:'Reserved',note:'Reserved for research (240–255).'};
+}
+function v6IpScope(ipInt){
+  const o1=(ipInt>>>24)&255, o2=(ipInt>>>16)&255;
+  if(o1===10)return {kind:'Private (RFC 1918)',col:'var(--green)',why:'Starts with 10. (10.0.0.0/8) — over 16 million internal intranet addresses.'};
+  if(o1===172&&o2>=16&&o2<=31)return {kind:'Private (RFC 1918)',col:'var(--green)',why:'In 172.16.0.0–172.31.255.255 (172.16.0.0/12) — internal network only.'};
+  if(o1===192&&o2===168)return {kind:'Private (RFC 1918)',col:'var(--green)',why:'Starts with 192.168. (192.168.0.0/16) — very common on home and office LANs.'};
+  if(o1===169&&o2===254)return {kind:'APIPA (Link-Local)',col:'var(--amber)',why:'169.254.0.0/16 — self-assigned when a device cannot reach a DHCP server.'};
+  if(o1===127)return {kind:'Loopback',col:'var(--purple)',why:'127.0.0.0/8 — stays inside the same device to test the TCP/IP stack.'};
+  if(o1>=224)return {kind:'Special / Reserved',col:'var(--purple)',why:'Multicast (224–239) or experimental (240–255), not for normal hosts.'};
+  return {kind:'Public (Internet-routable)',col:'var(--blue)',why:'Not in any private or reserved range — routable on the public internet (e.g. DMZ or WAN).'};
+}
+function v6BitBarHtml(ipInt, p){
+  const bits=(ipInt>>>0).toString(2).padStart(32,'0');
+  const octs=[0,1,2,3].map(i=>({
+    idx:i+1,
+    dec:(ipInt>>>(24-i*8))&255,
+    b:bits.slice(i*8,i*8+8),
+    start:i*8
+  }));
+  return '<div class="v6bar">'+octs.map(o=>'<div class="v6oct"><div class="oh">Octet '+o.idx+' = <b>'+o.dec+'</b></div><div class="v6bits">'+o.b.split('').map((ch,j)=>{const idx=o.start+j;return '<span class="v6bit '+(idx<p?'n':'h')+'" title="Bit '+(idx+1)+': '+(idx<p?'Network (locked)':'Host (free)')+'">'+ch+'</span>';}).join('')+'</div></div>').join('')+'</div>';
+}
+function v6NumLineHtml(c){
+  return '<div class="v6numline">'
+    +'<div class="v6nl net"><small>Network (start)</small><b>'+c.s.net+'</b><small>Block start</small></div>'
+    +'<div class="v6nl first"><small>First usable</small><b>'+c.s.first+'</b><small>Network + 1</small></div>'
+    +'<div class="v6nl mid"><small>Usable hosts</small><b>'+c.hosts.toLocaleString('en-GB')+'</b><small>2<sup>'+(32-c.p)+'</sup> − 2</small></div>'
+    +'<div class="v6nl last"><small>Last usable</small><b>'+c.s.last+'</b><small>Broadcast − 1</small></div>'
+    +'<div class="v6nl bc"><small>Broadcast (end)</small><b>'+c.s.bc+'</b><small>Next block − 1</small></div>'
+    +'</div>';
+}
+
+/* ---------- Presets & Trap Mini-Drill for Tab 1 ---------- */
+const V6_PRESETS=[
+  {label:'Class C /26 (192.168.5.70/26)',ip:'192.168.5.70',p:26},
+  {label:'Class A /28 (10.0.0.45/28)',ip:'10.0.0.45',p:28},
+  {label:'Point-to-Point /30 (192.168.10.5/30)',ip:'192.168.10.5',p:30},
+  {label:'Class B /22 (172.16.40.70/22)',ip:'172.16.40.70',p:22},
+  {label:'Public DMZ /28 (203.0.113.19/28)',ip:'203.0.113.19',p:28},
+  {label:'APIPA /16 (169.254.12.5/16)',ip:'169.254.12.5',p:16}
+];
+
+const V6_TRAPS=[
+  {
+    q:'In 192.168.5.0/26, the block size (jump) is 64. What is the FIRST usable host address in the first subnet?',
+    hint:'Remember: 64 is a COUNT of addresses, not an address. First usable is always Network + 1.',
+    opts:[
+      {t:'192.168.5.1',ok:true,why:'First subnet starts at .0. First usable = network + 1 = .1.'},
+      {t:'192.168.5.64',ok:false,why:'64 is the jump (and the start of the SECOND subnet), not the first usable host!'},
+      {t:'192.168.5.62',ok:false,why:'.62 is the LAST usable host (broadcast .63 minus 1), not the first.'},
+      {t:'192.168.5.0',ok:false,why:'.0 is the network address (the street name). Hosts cannot use it.'}
+    ]
+  },
+  {
+    q:'For a /30 router-to-router link, how many TOTAL addresses are in the block, and how many USABLE hosts?',
+    hint:'Free host bits = 32 − 30 = 2. Total = 2². Usable = Total − 2 (removing network and broadcast).',
+    opts:[
+      {t:'4 total addresses, 2 usable hosts',ok:true,why:'32 − 30 = 2 free bits. 2² = 4 total addresses. Minus 2 (network & broadcast) = 2 usable hosts — ideal for two routers.'},
+      {t:'2 total addresses, 0 usable hosts',ok:false,why:'2 is the number of free bits, not the block size. You must do 2² = 4 first, then subtract 2.'},
+      {t:'30 total addresses, 28 usable hosts',ok:false,why:'/30 means 30 bits are LOCKED for the network, leaving only 2 free bits for hosts.'},
+      {t:'4 total addresses, 4 usable hosts',ok:false,why:'You must subtract 2 for the network address (first) and broadcast address (last).'}
+    ]
+  },
+  {
+    q:'Which one of these is a DECIMAL SUBNET MASK (not a prefix and not an address range)?',
+    hint:'A decimal mask always has four numbers with dots and starts with 255 (like 255.255.255.x). Ranges have a dash.',
+    opts:[
+      {t:'255.255.255.192',ok:true,why:'Starts with 255 and uses four dotted numbers — that is a decimal subnet mask (for /26).'},
+      {t:'/26',ok:false,why:'That has a slash, so it is prefix (CIDR) notation, not a decimal mask.'},
+      {t:'192.168.5.0–192.168.5.63',ok:false,why:'That has a dash between two IPs, so it is an address range, not a mask.'},
+      {t:'192.168.5.64',ok:false,why:'That is a single network IP address, not a subnet mask.'}
+    ]
+  },
+  {
+    q:'A /27 subnet starts at 172.18.220.64 (block size 32). What is its BROADCAST address?',
+    hint:'Next subnet starts at 64 + 32 = 96. Broadcast is ALWAYS next block start minus 1.',
+    opts:[
+      {t:'172.18.220.95',ok:true,why:'Next block starts at .96, so this block ends at 96 − 1 = .95 (the broadcast address).'},
+      {t:'172.18.220.96',ok:false,why:'.96 is the NETWORK address of the next subnet, not the broadcast of this one.'},
+      {t:'172.18.220.64',ok:false,why:'.64 is the NETWORK address (start of the block), not the broadcast.'},
+      {t:'172.18.220.94',ok:false,why:'.94 is the LAST usable host (broadcast minus 1).'}
+    ]
+  },
+  {
+    q:'Why do we subtract 2 in the formula 2^h − 2?',
+    hint:'Think about the two special addresses at the very start and very end of every subnet.',
+    opts:[
+      {t:'To remove the network address and the broadcast address when counting usable hosts',ok:true,why:'The first address identifies the subnet (network) and the last talks to everyone (broadcast). Neither can go on a PC.'},
+      {t:'To find the broadcast address from the network address',ok:false,why:'Minus 2 is ONLY for counting usable hosts. Broadcast is next block start minus 1.'},
+      {t:'To reserve two addresses for the default gateway and DNS server',ok:false,why:'Gateways and DNS servers use normal usable host addresses — they are NOT part of the −2.'},
+      {t:'Because IPv4 loses 2 bits in every octet',ok:false,why:'Every octet has 8 bits. The −2 removes two addresses, not two bits.'}
+    ]
+  },
+  {
+    q:'Which of these IPv4 addresses is PUBLIC (routable on the internet), NOT private?',
+    hint:'Private ranges are 10.x.x.x, 172.16–31.x.x, and 192.168.x.x. Check the second octet of 172 carefully!',
+    opts:[
+      {t:'172.32.10.5',ok:true,why:'Private 172 space stops at 172.31.255.255. So 172.32.x.x is PUBLIC!'},
+      {t:'172.20.10.5',ok:false,why:'20 is between 16 and 31, so 172.20.10.5 is private.'},
+      {t:'10.250.0.1',ok:false,why:'Anything starting with 10. is inside 10.0.0.0/8 (private).'},
+      {t:'192.168.5.1',ok:false,why:'Anything starting with 192.168. is inside 192.168.0.0/16 (private).'}
+    ]
+  }
+];
+
+/* ---------- Tab 2: Subnet Table Matcher (Table 1, Table 2 + Randomised) ---------- */
+function v6BuildTable1(){
+  return {
+    id:'table1',
+    title:'Table 1 — First Subnets Calculation (192.168.5.0/24 → /26)',
+    subtitle:'Split 192.168.5.0/24 into /26 subnets (4 blocks of 64 addresses). Click the matching column for each row.',
+    opts:[
+      {val:'192.168.5.0-192.168.5.63', kind:'range', pos:'first'},
+      {val:'/26', kind:'prefix'},
+      {val:'255.255.255.192', kind:'mask'},
+      {val:'192.168.5.192-192.168.5.255', kind:'range', pos:'last'},
+      {val:'192.168.5.64-192.168.5.127', kind:'range', pos:'second'}
+    ],
+    rows:[
+      {label:'New subnet mask (decimal)', ans:'255.255.255.192', want:'mask', hint:'A decimal mask always starts with 255 (four numbers with dots, no dash, no slash).'},
+      {label:'First prefix notation', ans:'/26', want:'prefix', hint:'Prefix notation is the slash number showing how many bits are locked.'},
+      {label:'First full subnet range', ans:'192.168.5.0-192.168.5.63', want:'first', hint:'Starts at .0 and holds 64 addresses (.0 to .63).'},
+      {label:'Second full subnet range', ans:'192.168.5.64-192.168.5.127', want:'second', hint:'Starts right after .63 → .64 to .127 (jump of 64).'},
+      {label:'Last full subnet range', ans:'192.168.5.192-192.168.5.255', want:'last', hint:'The very last block always ends at .255.'}
+    ]
+  };
+}
+function v6BuildTable2(){
+  return {
+    id:'table2',
+    title:'Table 2 — VLSM Calculation (192.168.5.0/24 → split second /26 into /27)',
+    subtitle:'Take the second /26 block from Table 1 (192.168.5.64–192.168.5.127) and split it into /27 subnets (blocks of 32).',
+    opts:[
+      {val:'192.168.5.96-192.168.5.127', kind:'range', pos:'last'},
+      {val:'/27', kind:'prefix'},
+      {val:'192.168.5.64-192.168.5.127', kind:'range', pos:'parent'},
+      {val:'255.255.255.224', kind:'mask'},
+      {val:'192.168.5.64-192.168.5.95', kind:'range', pos:'first'}
+    ],
+    rows:[
+      {label:'Second full subnet range (/26) from Table 1', ans:'192.168.5.64-192.168.5.127', want:'parent', hint:'This is the parent /26 block we are about to cut in half (.64 to .127).'},
+      {label:'New VLSM subnet mask (decimal)', ans:'255.255.255.224', want:'mask', hint:'Decimal mask for /27: 256 − 32 = 224 → 255.255.255.224.'},
+      {label:'VLSM prefix notation', ans:'/27', want:'prefix', hint:'Prefix notation has a slash: /27.'},
+      {label:'First full VLSM subnet range', ans:'192.168.5.64-192.168.5.95', want:'first', hint:'Starts at .64 with a jump of 32 → .64 to .95.'},
+      {label:'Last full VLSM subnet range', ans:'192.168.5.96-192.168.5.127', want:'last', hint:'Starts at 64 + 32 = .96 and finishes the parent block at .127.'}
+    ]
+  };
+}
+function v6BuildRandomTable(mode, rng){
+  const r=rng||seededRng(newSeed());
+  const oct3=rInt(r,1,240);
+  const base='192.168.'+oct3;
+  if(mode==='vlsm'){
+    const p1=rPick(r,[25,26,27]);
+    const p2=p1+1;
+    const sz1=Math.pow(2,32-p1), sz2=Math.pow(2,32-p2);
+    const parentStart=sz1;
+    const parentEnd=parentStart+sz1-1;
+    const mask2=intToIp(maskOf(p2));
+    const rParent=base+'.'+parentStart+'-'+base+'.'+parentEnd;
+    const rFirst=base+'.'+parentStart+'-'+base+'.'+(parentStart+sz2-1);
+    const rLast=base+'.'+(parentStart+sz2)+'-'+base+'.'+parentEnd;
+    const opts=rShuf(r,[
+      {val:rParent,kind:'range',pos:'parent'},
+      {val:mask2,kind:'mask'},
+      {val:'/'+p2,kind:'prefix'},
+      {val:rFirst,kind:'range',pos:'first'},
+      {val:rLast,kind:'range',pos:'last'}
+    ]);
+    return {
+      id:'rand_vlsm',
+      title:'Random VLSM Table — '+base+'.0/24 (split second /'+p1+' into /'+p2+')',
+      subtitle:'The second /'+p1+' block is '+rParent+'. Split it into /'+p2+' subnets (jump of '+sz2+').',
+      opts,
+      rows:[
+        {label:'Second full subnet range (/'+p1+')',ans:rParent,want:'parent',hint:'The parent /'+p1+' block starts at .'+parentStart+' and ends at .'+parentEnd+'.'},
+        {label:'New VLSM subnet mask (decimal)',ans:mask2,want:'mask',hint:'Starts with 255. For /'+p2+', last octet is 256 − '+sz2+' = '+(256-sz2)+'.'},
+        {label:'VLSM prefix notation',ans:'/'+p2,want:'prefix',hint:'Prefix notation has a slash: /'+p2+'.'},
+        {label:'First full VLSM subnet range',ans:rFirst,want:'first',hint:'Starts at .'+parentStart+' and holds '+sz2+' addresses.'},
+        {label:'Last full VLSM subnet range',ans:rLast,want:'last',hint:'Starts at .'+(parentStart+sz2)+' and ends at .'+parentEnd+'.'}
+      ]
+    };
+  }
+  const p=rPick(r,[26,27,28]);
+  const sz=Math.pow(2,32-p);
+  const mask=intToIp(maskOf(p));
+  const rFirst=base+'.0-'+base+'.'+(sz-1);
+  const rSecond=base+'.'+sz+'-'+base+'.'+(sz*2-1);
+  const rLast=base+'.'+(256-sz)+'-'+base+'.255';
+  const opts=rShuf(r,[
+    {val:mask,kind:'mask'},
+    {val:'/'+p,kind:'prefix'},
+    {val:rFirst,kind:'range',pos:'first'},
+    {val:rSecond,kind:'range',pos:'second'},
+    {val:rLast,kind:'range',pos:'last'}
+  ]);
+  return {
+    id:'rand_first',
+    title:'Random First Subnets Table — '+base+'.0/24 → /'+p,
+    subtitle:'Split '+base+'.0/24 into /'+p+' subnets ('+(256/sz)+' blocks, jump of '+sz+').',
+    opts,
+    rows:[
+      {label:'New subnet mask (decimal)',ans:mask,want:'mask',hint:'Decimal mask starts with 255. 256 − '+sz+' = '+(256-sz)+'.'},
+      {label:'First prefix notation',ans:'/'+p,want:'prefix',hint:'Prefix notation is the slash number (/'+p+').'},
+      {label:'First full subnet range',ans:rFirst,want:'first',hint:'Starts at .0, ends at .'+(sz-1)+'.'},
+      {label:'Second full subnet range',ans:rSecond,want:'second',hint:'Starts at .'+sz+', ends at .'+(sz*2-1)+'.'},
+      {label:'Last full subnet range',ans:rLast,want:'last',hint:'The last block always finishes at .255 (.'+(256-sz)+' to .255).'}
+    ]
+  };
+}
+
+function v6ExplainTableMistake(row, chosenOpt){
+  if(!chosenOpt)return 'You did not select an option for this row yet.';
+  if(row.want==='mask'){
+    if(chosenOpt.kind==='range')return 'You picked "'+chosenOpt.val+'", which has a dash — that is an ADDRESS RANGE, not a decimal mask. A decimal subnet mask always starts with 255 (like '+row.ans+').';
+    if(chosenOpt.kind==='prefix')return 'You picked "'+chosenOpt.val+'", which is PREFIX notation (with a slash). The question asks for the DECIMAL mask ('+row.ans+').';
+  }
+  if(row.want==='prefix'){
+    if(chosenOpt.kind==='mask')return '"'+chosenOpt.val+'" is the decimal mask. Prefix notation is just the slash number ('+row.ans+').';
+    if(chosenOpt.kind==='range')return '"'+chosenOpt.val+'" is an address range. Prefix notation is the slash number ('+row.ans+').';
+  }
+  if(chosenOpt.kind==='mask')return 'You picked "'+chosenOpt.val+'". Anything starting with 255 is the SUBNET MASK, not an address range!';
+  if(chosenOpt.kind==='prefix')return 'You picked "'+chosenOpt.val+'", which is the prefix length, not a range of IP addresses.';
+  if(row.want==='second'&&chosenOpt.pos==='last')return 'You picked the LAST range (ending at .255). The SECOND range is the one right after the first block ('+row.ans+').';
+  if(row.want==='last'&&chosenOpt.pos==='second')return 'You picked the SECOND block. The LAST block is the final one in the parent range ('+row.ans+').';
+  if(row.want==='last'&&chosenOpt.pos==='first')return 'You picked the FIRST block. The LAST block is the one at the very end ('+row.ans+').';
+  if(row.want==='first'&&chosenOpt.pos==='last')return 'You picked the LAST block. The FIRST block starts at the lowest address ('+row.ans+').';
+  return 'The right match here is '+row.ans+'. '+row.hint;
+}
+
+/* ---------- Tab 3: Address Planning & 11.9.2 Device Assignment Drill ---------- */
+const V6_DEV_DRILL=[
+  {q:'150 student laptops and phones connect to university Wi-Fi and leave every hour. How should they get IPv4 addresses?',
+   hint:'Transient and wireless end-user clients need automatic, leased addresses that can be reused.',
+   opts:[
+     {t:'Dynamic via DHCP (leased addresses)',ok:true,why:'DHCP leases addresses to end-user clients automatically, avoids typing mistakes, and reuses addresses when devices leave.'},
+     {t:'Static private IPv4 typed on every laptop',ok:false,why:'Manually setting static IPs on 150 moving laptops creates errors and wastes admin time.'},
+     {t:'Public IPv4 address for every student phone',ok:false,why:'Public IPv4 addresses are scarce and unnecessary for internal Wi-Fi clients.'},
+     {t:'Gateway address (.1)',ok:false,why:'The gateway address belongs to the router interface, not end-user clients.'}
+   ]},
+  {q:'A shared office laser printer and an internal file server need IPv4 addresses. What is best?',
+   hint:'Staff and apps must always find servers and printers at the exact same address.',
+   opts:[
+     {t:'Predictable static private IPv4 addresses (following a numbering pattern)',ok:true,why:'Servers and peripherals should never move IP — a consistent static range makes them reliable and easy to document.'},
+     {t:'Dynamic DHCP with a 2-hour lease',ok:false,why:'If a printer or server IP changes when a lease expires, users lose access to it.'},
+     {t:'Public IPv4 addresses in the DMZ',ok:false,why:'Internal file servers and printers should stay on private intranet space, not exposed to the public internet.'},
+     {t:'APIPA 169.254.x.x addresses',ok:false,why:'APIPA is a fallback when DHCP fails and cannot be routed between subnets.'}
+   ]},
+  {q:'A company hosts a public e-commerce website in its DMZ that anyone on the internet must reach.',
+   hint:'Publicly reachable servers need a public IPv4 address (often mapped with NAT), and DMZ space is conserved with VLSM.',
+   opts:[
+     {t:'Public IPv4 address (often accessed using NAT) in a tightly sized DMZ subnet',ok:true,why:'Internet-facing servers need a public IPv4 address so external users can reach them; VLSM conserves scarce public IPs.'},
+     {t:'Private 10.0.0.x address with no NAT',ok:false,why:'Private addresses are not routable on the public internet, so customers could not reach the site.'},
+     {t:'DHCP lease from the staff Wi-Fi pool',ok:false,why:'Public servers need fixed, predictable addresses isolated in the DMZ, never a dynamic staff pool.'},
+     {t:'Loopback 127.0.0.1',ok:false,why:'127.0.0.1 only reaches the local computer itself.'}
+   ]},
+  {q:'Remote staff working from home need to reach an internal HR database server that must NOT be publicly exposed on the internet.',
+   hint:'Keep the server on a private intranet address and tunnel remote users in securely.',
+   opts:[
+     {t:'Private intranet IP on the server, reached by remote users over a VPN',ok:true,why:'A VPN lets remote users connect into the private intranet securely without giving the internal server a public IP.'},
+     {t:'Give the HR database a public IPv4 address',ok:false,why:'Exposing an internal HR database directly on the public internet is a major security risk.'},
+     {t:'Assign the HR server via DHCP on the guest network',ok:false,why:'Internal servers need static private IPs on a protected internal subnet, not guest DHCP.'},
+     {t:'Use APIPA 169.254.x.x',ok:false,why:'APIPA is link-local only and cannot traverse routers or VPNs.'}
+   ]},
+  {q:'Managed switches and wireless access points need IPv4 addresses for SSH management, monitoring and security logs.',
+   hint:'Intermediary devices must always be reachable at known addresses.',
+   opts:[
+     {t:'Predictable static IPv4 addresses on a management scheme',ok:true,why:'Admins and monitoring tools must always know where to reach intermediary devices, so they use predictable static IPs.'},
+     {t:'Short-lease DHCP addresses',ok:false,why:'If a switch IP changes, monitoring alerts break and admins cannot find it.'},
+     {t:'Public IPv4 addresses on every switch',ok:false,why:'Internal switches do not need public IPs and should not be exposed to the internet.'},
+     {t:'No IP address is ever allowed on a switch',ok:false,why:'Layer 2 switches forward frames without an IP, but they still get a management IP (SVI) for remote admin and monitoring.'}
+   ]},
+  {q:'Which address in a subnet does the default gateway (router or firewall interface) typically use?',
+   hint:'Admins follow a consistent rule so every host knows where its exit door is.',
+   opts:[
+     {t:'Either the lowest usable (.1) or the highest usable address in the subnet',ok:true,why:'Putting every gateway at the first usable or last usable address keeps documentation and troubleshooting predictable.'},
+     {t:'The network address (.0)',ok:false,why:'The network address cannot be assigned to any interface — not even a router.'},
+     {t:'The broadcast address (last address in the block)',ok:false,why:'The broadcast address talks to every host and cannot be assigned to a router interface.'},
+     {t:'Any random address picked by DHCP',ok:false,why:'A router gateway must be statically configured at a known address.'}
+   ]},
+  {q:'You redesign an office subnetting scheme (changing from /24 to /26). What must happen for DHCP clients?',
+   hint:'The DHCP server hands out IPs and masks — it must know the new scheme, and clients must ask again.',
+   opts:[
+     {t:'Reconfigure the DHCP server with the new subnets, and clients must renew their IPv4 addresses',ok:true,why:'Until the DHCP pool is updated and clients renew their leases, they will hold old, mismatched addresses.'},
+     {t:'Nothing — DHCP automatically invents new subnets',ok:false,why:'An administrator must update the DHCP server scopes when the subnet plan changes.'},
+     {t:'Switch every laptop to static IPs permanently',ok:false,why:'DHCP is still the right tool for client devices; it just needs the updated scope.'},
+     {t:'Change the MAC address on every PC',ok:false,why:'MAC addresses are Layer 2 hardware addresses and do not change when IPv4 subnets change.'}
+   ]},
+  {q:'Why is address conservation (and VLSM) much more critical in a DMZ than inside a corporate intranet?',
+   hint:'Compare public IPv4 space (scarce, paid-for) with private 10.0.0.0/8 space (over 16 million addresses).',
+   opts:[
+     {t:'DMZs use scarce public IPv4 addresses, whereas intranets use huge private ranges like 10.0.0.0/8',ok:true,why:'Public IPv4 addresses are limited and expensive, so VLSM avoids waste in the DMZ; 10.0.0.0/8 gives over 16 million internal hosts.'},
+     {t:'Intranets cannot use subnet masks',ok:false,why:'Intranets still use subnetting and masks, they just have far more private space available.'},
+     {t:'DMZs only support IPv6',ok:false,why:'DMZs commonly use public IPv4 (and/or IPv6).'},
+     {t:'10.0.0.0/8 only allows 254 hosts',ok:false,why:'10.0.0.0/8 has 24 host bits — 16,777,214 usable host addresses.'}
+   ]},
+  {q:'Why are many very large organisations and ISPs migrating to IPv6 even though private IPv4 (10.0.0.0/8) exists?',
+   hint:'Think about massive global networks, millions of customer devices, IoT, and running out of even private space.',
+   opts:[
+     {t:'Even private IPv4 space is not enough for huge enterprises and ISPs, and IPv6 solves address exhaustion',ok:true,why:'Large ISPs and global enterprises outgrow even 10.0.0.0/8 (and overlap during mergers), driving the move to IPv6.'},
+     {t:'IPv4 stops working after 2027',ok:false,why:'IPv4 still works alongside IPv6 (dual-stack), it just ran out of global address space.'},
+     {t:'IPv6 does not need routers',ok:false,why:'IPv6 still uses routers and prefixes — it simply has 128-bit addresses.'},
+     {t:'Private IPv4 cannot use DHCP',ok:false,why:'Private IPv4 uses DHCP all the time; IPv6 clients use DHCPv6 or SLAAC.'}
+   ]},
+  {q:'How can IPv6 end-user clients obtain their address information automatically?',
+   hint:'IPv6 has two automatic methods: one with a server, and one stateless method using router advertisements.',
+   opts:[
+     {t:'DHCPv6 or SLAAC',ok:true,why:'IPv6 hosts can get addresses via DHCPv6 or build their own with SLAAC (Stateless Address Autoconfiguration).'},
+     {t:'ARP only',ok:false,why:'ARP is IPv4-only and resolves IP to MAC — it does not assign host IP addresses.'},
+     {t:'APIPA 169.254.0.0/16',ok:false,why:'169.254.0.0/16 is an IPv4 fallback range, not IPv6.'},
+     {t:'NAT only',ok:false,why:'NAT translates private IPv4 to public IPv4; it does not assign addresses to clients.'}
+   ]}
+];
+
+/* ---------- Tab 4: 8 Interactive Worked Examples ---------- */
+const V6_WORKED=[
+  {title:'Example 1: Class C /26 (192.168.1.70/26)',ip:'192.168.1.70',p:26,why:'Very common CCNA exam prefix. 26 bits locked leaves 6 free bits (jump = 64).'},
+  {title:'Example 2: Class C /27 (172.20.250.42/27)',ip:'172.20.250.42',p:27,why:'32 − 27 = 5 free bits → jump of 32. Blocks are 0, 32, 64, 96… so 42 sits in the .32–.63 block.'},
+  {title:'Example 3: Class A /28 (10.0.0.45/28)',ip:'10.0.0.45',p:28,why:'Even though 10.x is Class A, /28 still works in the 4th octet! 4 free bits → jump of 16. 45 sits in .32–.47.'},
+  {title:'Example 4: Point-to-Point WAN /30 (192.168.10.5/30)',ip:'192.168.10.5',p:30,why:'32 − 30 = 2 free bits → 2² = 4 total, 4 − 2 = 2 usable hosts (.5 and .6). Perfect for two routers.'},
+  {title:'Example 5: Class C /25 (192.168.50.140/25)',ip:'192.168.50.140',p:25,why:'Cuts a /24 cleanly in half: .0–.127 and .128–.255 (jump = 128). 140 is in the second half.'},
+  {title:'Example 6: Class B /22 (172.16.40.70/22)',ip:'172.16.40.70',p:22,why:'Interesting octet is the 3rd octet! /22 has 6 locked bits in octet 3 → jump of 4 (0, 4, 8… 40). Hosts run .40.1 to .43.254.'},
+  {title:'Example 7: Class B /20 (172.16.37.100/20)',ip:'172.16.37.100',p:20,why:'4 locked bits in octet 3 → jump of 16 (0, 16, 32, 48). 37 falls in 32–47 → 172.16.32.0 to 172.16.47.255.'},
+  {title:'Example 8: Public DMZ /29 (203.0.113.19/29)',ip:'203.0.113.19',p:29,why:'Public IPv4 conservation! 3 free bits → jump of 8 (6 usable hosts). 19 sits in .16–.23.'}
+];
+
+/* ---------- Render IPv4 Master Lab View ---------- */
+VIEWS.ipv4lab=function(arg){
+  arg=arg||{};
+  const tab=arg.tab||'bitlab';
+  const tabs=[
+    ['bitlab','1. How IPv4 Works'],
+    ['tables','2. Table Matcher'],
+    ['plan','3. Planning & 11.9.2'],
+    ['worked','4. Worked Examples'],
+    ['builder','5. Network Builder (22)']
+  ];
+  const head=modHead('subnet','IPv4 Master Lab',6,['subnet'],'<span class="chip ok">v6 interactive</span>')
+    +'<div class="tabs">'+tabs.map(([k,n])=>'<button class="tab '+(k===tab?'on':'')+'" data-v6tab="'+k+'">'+n+'</button>').join('')+'</div>';
+  $('#main').innerHTML=head+'<div id="v6Body"></div>';
+  $$('[data-v6tab]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.v6tab;
+    if(k==='builder')go('netbuilder');
+    else go('ipv4lab',{tab:k});
+  });
+
+  if(tab==='bitlab') renderV6BitLab();
+  else if(tab==='tables') renderV6TableMatcher(arg.tbl||'table1');
+  else if(tab==='plan') renderV6Planning();
+  else if(tab==='worked') renderV6Worked(arg.ex||0);
+};
+TRACK.ipv4lab=()=>'IPv4 Master Lab';
+
+function renderV6BitLab(){
+  let curIp='192.168.5.70', curP=26, trapIdx=0, trapDone=false;
+  const box=$('#v6Body');
+  box.innerHTML=
+    '<p class="lead">Move the slider or click a preset to see <b>why</b> every IPv4 number works the way it does. Blue bits are <b>locked</b> for the network; gold bits are <b>free</b> for hosts.</p>'
+    +'<div class="panel" style="margin-bottom:12px">'
+    +'<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">'
+    +V6_PRESETS.map((pr,i)=>'<button class="btn sm ghost" data-v6pre="'+i+'">'+esc(pr.label)+'</button>').join('')
+    +'</div>'
+    +'<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">'
+    +'<label class="small muted">IPv4 address <input id="v6IpIn" value="'+curIp+'" class="cellin" style="width:165px;display:inline-block"></label>'
+    +'<label class="small muted">Prefix <b id="v6PVal" class="mono" style="color:var(--blue)">/'+curP+'</b> '
+    +'<input id="v6PSlide" type="range" min="8" max="30" value="'+curP+'" style="vertical-align:middle;width:180px"></label>'
+    +'<span id="v6ClsChip" class="chip"></span><span id="v6ScopeChip" class="chip"></span>'
+    +'</div><div id="v6Vis"></div></div>'
+    +'<div class="sect">'+ic('info')+'The 6 rules that fix the biggest IPv4 traps</div>'
+    +'<div class="v6cards">'
+    +'<div class="v6card"><h4>1. What the slash (/26, /28, /30) means</h4><p>IPv4 always has <b>32 bits</b>. The slash is how many bits are <b>locked</b> for the network. Free host bits = <code>32 − slash</code>. Example: <code>/30</code> leaves <code>2</code> free bits → <code>2² = 4</code> total addresses.</p></div>'
+    +'<div class="v6card"><h4>2. Why minus 2?</h4><p><code>2^h − 2</code> is <b>only for counting usable hosts</b>. It removes 2 reserved addresses: the <b>network</b> (start of block) and <b>broadcast</b> (end of block). Never use −2 to find an IP address.</p></div>'
+    +'<div class="v6card"><h4>3. Count vs Address</h4><p>Block size (jump, e.g. <code>64</code>) is a <b>COUNT</b>, not an address. First usable is ALWAYS <b>Network + 1</b> (e.g. <code>.0 + 1 = .1</code>), never <code>.64</code>!</p></div>'
+    +'<div class="v6card"><h4>4. Network &amp; Broadcast</h4><p><b>Network</b> = start of the block (multiple of the jump). <b>Broadcast</b> = next block’s start <b>minus 1</b>. <b>Last usable</b> = broadcast minus 1.</p></div>'
+    +'<div class="v6card"><h4>5. Mask vs Prefix vs Range</h4><p><b>Decimal mask</b> starts with <code>255</code> (e.g. <code>255.255.255.192</code>). <b>Prefix</b> has a slash (<code>/26</code>). <b>Range</b> has a dash between two IPs (<code>192.168.5.0–192.168.5.63</code>).</p></div>'
+    +'<div class="v6card"><h4>6. Classes &amp; Private vs Public</h4><p><b>A:</b> 1–126 (/8) · <b>B:</b> 128–191 (/16) · <b>C:</b> 192–223 (/24). Private: <code>10/8</code>, <code>172.16–31/12</code>, <code>192.168/16</code>. <code>127</code> = loopback. <code>169.254</code> = APIPA. Everything else in A–C is <b>Public</b>.</p></div>'
+    +'</div>'
+    +'<div class="sect">'+ic('bolt')+'Spot the Trap — quick check</div>'
+    +'<div class="panel" id="v6TrapBox"></div>';
+
+  function updateVis(){
+    const ipInt=ipToInt(curIp);
+    if(ipInt===null){$('#v6Vis').innerHTML='<div class="explain bad">Type a valid IPv4 address like 192.168.5.70.</div>';return;}
+    const c=subnetCalc(ipInt,curP);
+    const o1=(ipInt>>>24)&255;
+    const cls=v6IpClass(o1), sc=v6IpScope(ipInt);
+    $('#v6PVal').textContent='/'+curP;
+    $('#v6ClsChip').textContent=cls.cls+' (default '+cls.def+')';
+    $('#v6ScopeChip').textContent=sc.kind;
+    $('#v6ScopeChip').style.borderColor=sc.col;
+    const freeBits=32-curP;
+    const blkSize=c.size;
+    const parentStart=curP>=24?(c.net&0xFFFFFF00)>>>0:c.net;
+    const numShow=curP>=24?Math.min(8,Math.floor(256/blkSize)):4;
+    const startIdx=curP>=24?Math.max(0,Math.min(Math.floor(256/blkSize)-numShow,Math.floor(((c.net&255)/blkSize))-1)):0;
+    let blocksHtml='';
+    for(let k=0;k<numShow;k++){
+      const bNet=(curP>=24?(parentStart+(startIdx+k)*blkSize):(c.net+k*blkSize))>>>0;
+      if(curP>=24&&((parentStart+(startIdx+k)*blkSize)>>>0)>(parentStart+255))break;
+      const bBc=(bNet+blkSize-1)>>>0;
+      const isCur=bNet===c.net;
+      blocksHtml+='<div class="v6blk '+(isCur?'cur':'')+'"><span>'+(isCur?'Your subnet':'Subnet '+(startIdx+k+1))+'</span><b>'+intToIp(bNet)+' – '+intToIp(bBc)+'</b><span class="small muted">Jump: '+blkSize.toLocaleString('en-GB')+'</span></div>';
+    }
+    $('#v6Vis').innerHTML=
+      v6BitBarHtml(ipInt,curP)
+      +'<div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">'
+      +'<span class="chip">Locked network bits: <b class="mono">'+curP+'</b></span>'
+      +'<span class="chip">Free host bits: <b class="mono">'+freeBits+'</b> (32 − '+curP+')</span>'
+      +'<span class="chip">Decimal mask: <b class="mono">'+c.s.mask+'</b></span>'
+      +'<span class="chip">Block size (jump): <b class="mono">'+c.size.toLocaleString('en-GB')+'</b> (2<sup>'+freeBits+'</sup>)</span>'
+      +'<span class="chip ok">Usable hosts: <b class="mono">'+c.hosts.toLocaleString('en-GB')+'</b></span>'
+      +'</div>'
+      +v6NumLineHtml(c)
+      +'<div class="small muted" style="margin-top:6px"><b>Why this scope?</b> '+esc(sc.why)+' <b>Class note:</b> '+esc(cls.note)+'</div>'
+      +'<div class="small muted" style="margin-top:8px"><b>Neighbouring blocks (jumping by '+c.block+' in octet '+(c.idx+1)+'):</b></div>'
+      +'<div class="v6blocks">'+blocksHtml+'</div>';
+  }
+
+  function renderTrap(){
+    trapDone=false;
+    const t=V6_TRAPS[trapIdx%V6_TRAPS.length];
+    const opts=shuffle(t.opts);
+    $('#v6TrapBox').innerHTML=
+      '<div class="row" style="margin-bottom:6px"><span class="chip">Trap '+((trapIdx%V6_TRAPS.length)+1)+'/'+V6_TRAPS.length+'</span><span class="spacer"></span><button class="btn sm ghost" id="v6TrapHintBtn">Show hint</button></div>'
+      +'<div class="qtext">'+esc(t.q)+'</div>'
+      +'<div id="v6TrapHint" class="v6hint" style="display:none"><b>Hint:</b> '+esc(t.hint)+'</div>'
+      +'<div id="v6TrapOpts">'+opts.map((o,i)=>'<button class="opt" data-to="'+i+'"><span>'+esc(o.t)+'</span></button>').join('')+'</div>'
+      +'<div id="v6TrapEx"></div>';
+    $('#v6TrapHintBtn').onclick=()=>{$('#v6TrapHint').style.display='block';};
+    $$('[data-to]').forEach(b=>b.onclick=()=>{
+      if(trapDone)return;trapDone=true;
+      const o=opts[+b.dataset.to];
+      $$('[data-to]').forEach((el,k)=>{el.disabled=true;if(opts[k].ok)el.classList.add('right');else if(k===+b.dataset.to)el.classList.add('wrong');});
+      if(o.ok){award(2);play('good');v6State().trapsRight++;save();}else play('bad');
+      const rightOpt=opts.find(x=>x.ok);
+      $('#v6TrapEx').innerHTML='<div class="explain '+(o.ok?'good':'bad')+'"><b>'+(o.ok?'Spot on!':'Watch out for that trap:')+'</b> '+esc(o.why)+(o.ok?'':'<br><b>Right answer:</b> '+esc(rightOpt.t)+' — '+esc(rightOpt.why))+'</div>'
+        +'<p style="margin-top:8px"><button class="btn primary sm" id="v6TrapNext">Next trap</button></p>';
+      $('#v6TrapNext').onclick=()=>{trapIdx++;renderTrap();};
+    });
+  }
+
+  $$('[data-v6pre]').forEach(b=>b.onclick=()=>{
+    const pr=V6_PRESETS[+b.dataset.v6pre];
+    curIp=pr.ip;curP=pr.p;$('#v6IpIn').value=curIp;$('#v6PSlide').value=curP;updateVis();
+  });
+  $('#v6IpIn').oninput=e=>{curIp=e.target.value.trim();updateVis();};
+  $('#v6PSlide').oninput=e=>{curP=+e.target.value;updateVis();};
+  updateVis();renderTrap();
+}
+
+function renderV6TableMatcher(initialMode){
+  let tbl=initialMode==='table2'?v6BuildTable2():initialMode==='rand_first'?v6BuildRandomTable('first'):initialMode==='rand_vlsm'?v6BuildRandomTable('vlsm'):v6BuildTable1();
+  let picks={};
+  let checked=false;
+
+  function draw(){
+    const box=$('#v6Body');
+    box.innerHTML=
+      '<p class="lead">Click one cell in each row to match the label to the right subnet mask, prefix, or range. Practise your exact <b>Table 1</b> and <b>Table 2</b>, then try unlimited random tables.</p>'
+      +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">'
+      +'<button class="btn sm '+(tbl.id==='table1'?'blue':'ghost')+'" id="tmT1">Table 1 (192.168.5.0 /26)</button>'
+      +'<button class="btn sm '+(tbl.id==='table2'?'blue':'ghost')+'" id="tmT2">Table 2 (VLSM /27)</button>'
+      +'<button class="btn sm '+(tbl.id==='rand_first'?'blue':'ghost')+'" id="tmR1">'+ic('dice')+'Random First Subnets</button>'
+      +'<button class="btn sm '+(tbl.id==='rand_vlsm'?'blue':'ghost')+'" id="tmR2">'+ic('dice')+'Random VLSM</button>'
+      +'<span class="spacer"></span>'
+      +'<button class="btn sm ghost" id="tmHintBtn">Hint: Mask vs Prefix vs Range</button>'
+      +'</div>'
+      +'<div id="tmHint" class="v6hint" style="display:none">'
+      +'<b>Quick way to tell them apart:</b><br>'
+      +'• <b>Prefix notation</b> has a slash, like <code>/26</code> or <code>/27</code>.<br>'
+      +'• <b>Decimal subnet mask</b> starts with <code>255</code> and has 4 dotted numbers, like <code>255.255.255.192</code>.<br>'
+      +'• <b>Subnet range</b> has a dash between two IPs, like <code>192.168.5.0-192.168.5.63</code>. The <b>first</b> starts at the bottom, the <b>second</b> jumps up by one block, and the <b>last</b> ends at the top (e.g. <code>.255</code>).'
+      +'</div>'
+      +'<div class="panel">'
+      +'<h3 style="margin:0 0 4px">'+esc(tbl.title)+'</h3>'
+      +'<p class="small muted" style="margin:0 0 8px">'+esc(tbl.subtitle)+'</p>'
+      +'<div class="tblwrap"><table class="v6mtbl"><thead><tr><th>Match this label</th>'
+      +tbl.opts.map(o=>'<th>'+esc(o.val)+'</th>').join('')
+      +'</tr></thead><tbody>'
+      +tbl.rows.map((row,ri)=>'<tr><td>'+esc(row.label)+'</td>'+tbl.opts.map((o,ci)=>{
+        const isSel=picks[ri]===ci;
+        let cls='v6cellbtn';
+        if(checked){
+          if(isSel&&o.val===row.ans)cls+=' ok';
+          else if(isSel&&o.val!==row.ans)cls+=' bad';
+          else if(o.val===row.ans)cls+=' ok';
+        }else if(isSel)cls+=' sel';
+        const txt=isSel?(checked?(o.val===row.ans?'✓':'✗'):'●'):(checked&&o.val===row.ans?'✓':'');
+        return '<td><button class="'+cls+'" data-tmr="'+ri+'" data-tmc="'+ci+'" '+(checked?'disabled':'')+'>'+txt+'</button></td>';
+      }).join('')+'</tr>').join('')
+      +'</tbody></table></div>'
+      +'<div class="row" style="margin-top:10px;gap:8px">'
+      +(!checked?'<button class="btn primary" id="tmCheck">Check answers</button><button class="btn ghost" id="tmClear">Clear</button>':'<button class="btn primary" id="tmRetry">Try again</button><button class="btn blue" id="tmNextRand">'+ic('dice')+'New random table</button>')
+      +'</div><div id="tmFeedback" style="margin-top:10px"></div></div>';
+
+    $('#tmT1').onclick=()=>{tbl=v6BuildTable1();picks={};checked=false;draw();};
+    $('#tmT2').onclick=()=>{tbl=v6BuildTable2();picks={};checked=false;draw();};
+    $('#tmR1').onclick=()=>{tbl=v6BuildRandomTable('first');picks={};checked=false;draw();};
+    $('#tmR2').onclick=()=>{tbl=v6BuildRandomTable('vlsm');picks={};checked=false;draw();};
+    $('#tmHintBtn').onclick=()=>{const h=$('#tmHint');h.style.display=h.style.display==='none'?'block':'none';};
+    $$('[data-tmr]').forEach(b=>b.onclick=()=>{picks[+b.dataset.tmr]=+b.dataset.tmc;draw();});
+    if($('#tmClear'))$('#tmClear').onclick=()=>{picks={};draw();};
+    if($('#tmRetry'))$('#tmRetry').onclick=()=>{picks={};checked=false;draw();};
+    if($('#tmNextRand'))$('#tmNextRand').onclick=()=>{tbl=v6BuildRandomTable(tbl.id.includes('vlsm')||tbl.id==='table2'?'vlsm':'first');picks={};checked=false;draw();};
+    if($('#tmCheck'))$('#tmCheck').onclick=()=>{
+      checked=true;
+      let right=0;
+      const notes=[];
+      tbl.rows.forEach((row,ri)=>{
+        const ci=picks[ri];
+        const chosen=ci!==undefined?tbl.opts[ci]:null;
+        if(chosen&&chosen.val===row.ans){right++;}
+        else notes.push('<li><b>'+esc(row.label)+':</b> '+esc(v6ExplainTableMistake(row,chosen))+'</li>');
+      });
+      const allOk=right===tbl.rows.length;
+      if(allOk){award(8);play('level');v6State().tablesDone[tbl.id]=true;save();}
+      else{award(Math.max(1,right));play('bad');}
+      draw();
+      $('#tmFeedback').innerHTML='<div class="explain '+(allOk?'good':'bad')+'"><b>'+right+'/'+tbl.rows.length+' correct.</b> '+(allOk?'Clean sweep! You told masks, prefixes and ranges apart without a single mix-up.':'Review the mix-ups below — each one explains why:')+(notes.length?'<ul>'+notes.join('')+'</ul>':'')+'</div>';
+    };
+  }
+  draw();
+}
+
+function renderV6Planning(){
+  let idx=0, done=false;
+  const box=$('#v6Body');
+  box.innerHTML=
+    '<p class="lead">Good network admins plan their IPv4 scheme <b>before</b> subnetting. Here is the plain-English breakdown of address planning and NetAcad 11.9.2 device assignment, followed by a quick assigner drill.</p>'
+    +'<div class="sect">'+ic('map')+'Planning before you subnet</div>'
+    +'<div class="v6cards">'
+    +'<div class="v6card"><h4>1. Study requirements first</h4><p>Count how many subnets you need, how many hosts each subnet needs, and leave room to grow. Decide which areas use <b>private</b> space (intranet) and which need <b>public</b> space (DMZ).</p></div>'
+    +'<div class="v6card"><h4>2. Intranet vs DMZ</h4><p><b>DMZ (public IPv4):</b> public addresses are scarce, so you must conserve them — usually with <b>VLSM</b>.<br><b>Intranet (private IPv4):</b> far more flexible, e.g. <code>10.0.0.0/8</code> holds over <b>16 million</b> host addresses.</p></div>'
+    +'<div class="v6card"><h4>3. Why move to IPv6?</h4><p>Private IPv4 is plenty for most companies, but massive enterprises and ISPs outgrow even <code>10.0.0.0/8</code> — a major reason organisations adopt <b>IPv6</b>.</p></div>'
+    +'<div class="v6card"><h4>4. Use a consistent pattern</h4><p>Keep a clear rule for where gateways, servers, switches and DHCP pools sit in every subnet. It prevents <b>duplicate IPs</b>, simplifies firewall filtering, and makes documentation easy to read.</p></div>'
+    +'</div>'
+    +'<div class="sect">'+ic('shield')+'Device Address Assignment (11.9.2)</div>'
+    +'<div class="v6cards">'
+    +'<div class="v6card"><h4>End-user clients → DHCP</h4><p>Laptops, desktops, phones and Wi-Fi guests get temporary <b>leased</b> IPv4 addresses via <b>DHCP</b>. Cuts admin work and typing mistakes, and reuses IPs when devices leave. If subnets change, reconfigure DHCP and renew clients. (IPv6 clients use <b>DHCPv6</b> or <b>SLAAC</b>.)</p></div>'
+    +'<div class="v6card"><h4>Servers &amp; peripherals → Static</h4><p>Internal file servers, DNS/DHCP servers and shared printers must stay at a <b>predictable static IPv4</b> using a consistent numbering pattern.</p></div>'
+    +'<div class="v6card"><h4>Internet-facing vs Remote Internal</h4><p>Public servers need a <b>public IPv4</b> (commonly via <b>NAT</b>). Internal-only servers stay on <b>private IPs</b> — remote workers reach them safely through a <b>VPN</b>.</p></div>'
+    +'<div class="v6card"><h4>Intermediary devices → Static</h4><p>Switches, wireless APs and routers need predictable <b>static IPs</b> for management (SSH), monitoring and security.</p></div>'
+    +'<div class="v6card"><h4>Gateway → Lowest or Highest</h4><p>Each router or firewall interface acting as a subnet’s default gateway typically takes either the <b>lowest usable</b> (e.g. <code>.1</code>) or <b>highest usable</b> address in that subnet.</p></div>'
+    +'</div>'
+    +'<div class="sect">'+ic('bolt')+'Interactive Device Assigner Drill</div>'
+    +'<div class="panel" id="v6DevBox"></div>';
+
+  function showDev(){
+    done=false;
+    const q=V6_DEV_DRILL[idx%V6_DEV_DRILL.length];
+    const opts=shuffle(q.opts);
+    $('#v6DevBox').innerHTML=
+      '<div class="row" style="margin-bottom:6px"><span class="chip">Scenario '+((idx%V6_DEV_DRILL.length)+1)+'/'+V6_DEV_DRILL.length+'</span><span class="spacer"></span><button class="btn sm ghost" id="v6DevHintBtn">Show hint</button></div>'
+      +'<div class="qtext">'+esc(q.q)+'</div>'
+      +'<div id="v6DevHint" class="v6hint" style="display:none"><b>Hint:</b> '+esc(q.hint)+'</div>'
+      +'<div>'+opts.map((o,i)=>'<button class="opt" data-do="'+i+'"><span>'+esc(o.t)+'</span></button>').join('')+'</div>'
+      +'<div id="v6DevEx"></div>';
+    $('#v6DevHintBtn').onclick=()=>{$('#v6DevHint').style.display='block';};
+    $$('[data-do]').forEach(b=>b.onclick=()=>{
+      if(done)return;done=true;
+      const o=opts[+b.dataset.do];
+      $$('[data-do]').forEach((el,k)=>{el.disabled=true;if(opts[k].ok)el.classList.add('right');else if(k===+b.dataset.do)el.classList.add('wrong');});
+      const V6=v6State();V6.devPlayed++;
+      if(o.ok){V6.devRight++;award(2);play('good');}else play('bad');
+      save();
+      const rightOpt=opts.find(x=>x.ok);
+      $('#v6DevEx').innerHTML='<div class="explain '+(o.ok?'good':'bad')+'"><b>'+(o.ok?'Correct!':'Not quite:')+'</b> '+esc(o.why)+(o.ok?'':'<br><b>Best choice:</b> '+esc(rightOpt.t)+' — '+esc(rightOpt.why))+'</div>'
+        +'<p style="margin-top:8px"><button class="btn primary sm" id="v6DevNext">Next scenario</button></p>';
+      $('#v6DevNext').onclick=()=>{idx++;showDev();};
+    });
+  }
+  showDev();
+}
+
+function renderV6Worked(startEx){
+  let exIdx=startEx||0, step=1;
+  function draw(){
+    const ex=V6_WORKED[exIdx];
+    const ipInt=ipToInt(ex.ip);
+    const c=subnetCalc(ipInt,ex.p);
+    const free=32-ex.p;
+    const steps=[
+      {t:'Step 1 — Locked vs Free bits',b:'<code>/'+ex.p+'</code> locks <b>'+ex.p+'</b> bits for the network and leaves <code>32 − '+ex.p+' = '+free+'</code> free bits for hosts. '+v6BitBarHtml(ipInt,ex.p)},
+      {t:'Step 2 — Block size (jump) and Decimal Mask',b:'Interesting octet is <b>octet '+(c.idx+1)+'</b> ('+c.bitsIn+' locked bits in this octet). Jump = <code>2^(8 − '+c.bitsIn+') = '+c.block+'</code>. Decimal mask octet = <code>256 − '+c.block+' = '+(256-c.block)+'</code> → Mask is <b>'+c.s.mask+'</b>.'},
+      {t:'Step 3 — Find the Network Address (start of block)',b:'Octet '+(c.idx+1)+' is <b>'+c.octVal+'</b>. Biggest multiple of <b>'+c.block+'</b> ≤ '+c.octVal+' is <b>'+c.blockStart+'</b>. Everything after octet '+(c.idx+1)+' becomes 0 → Network = <b>'+c.s.net+'</b>.'},
+      {t:'Step 4 — Find Broadcast, First Usable, Last Usable & Host Count',b:'Next block starts at '+(c.blockStart+c.block)+' in octet '+(c.idx+1)+', so Broadcast = next block − 1 = <b>'+c.s.bc+'</b>.<br>First usable = Network + 1 = <b>'+c.s.first+'</b> · Last usable = Broadcast − 1 = <b>'+c.s.last+'</b> · Usable hosts = <code>2^'+free+' − 2 = '+c.hosts.toLocaleString('en-GB')+'</code>.'+v6NumLineHtml(c)}
+    ];
+    $('#v6Body').innerHTML=
+      '<p class="lead">Walk through real examples one step at a time so you see <b>why</b> each number appears.</p>'
+      +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">'
+      +V6_WORKED.map((w,i)=>'<button class="btn sm '+(i===exIdx?'blue':'ghost')+'" data-wex="'+i+'">'+esc(w.ip+'/'+w.p)+'</button>').join('')
+      +'</div>'
+      +'<div class="panel">'
+      +'<h3 style="margin:0 0 4px">'+esc(ex.title)+'</h3>'
+      +'<p class="small muted" style="margin:0 0 10px">'+esc(ex.why)+'</p>'
+      +steps.slice(0,step).map(s=>'<div class="v6hint" style="margin-bottom:8px"><b>'+s.t+'</b><div style="margin-top:4px">'+s.b+'</div></div>').join('')
+      +'<div class="row" style="margin-top:10px;gap:8px">'
+      +(step<steps.length?'<button class="btn primary" id="wNextStep">Reveal step '+(step+1)+'/'+steps.length+'</button><button class="btn ghost" id="wShowAll">Show all steps</button>':'<button class="btn primary" id="wNextEx">Next example</button>')
+      +'</div></div>';
+    $$('[data-wex]').forEach(b=>b.onclick=()=>{exIdx=+b.dataset.wex;step=1;draw();});
+    if($('#wNextStep'))$('#wNextStep').onclick=()=>{step++;draw();};
+    if($('#wShowAll'))$('#wShowAll').onclick=()=>{step=steps.length;draw();};
+    if($('#wNextEx'))$('#wNextEx').onclick=()=>{exIdx=(exIdx+1)%V6_WORKED.length;step=1;draw();};
+  }
+  draw();
+}
+/* ================= v6: Network Builder — Game Inside the Game (22 Realistic Scenarios) ================= */
+const V6_SCENARIOS=[
+  {id:'nb01',cat:'Home & Micro',name:'Shared Flat Home LAN',org:'Home LAN',base:'192.168.1.0',baseP:24,wantP:26,subIdx:0,need:'Up to 45 devices across 4 home zones (Main Wi-Fi, Guests, Smart IoT, Study PCs)',
+   story:'Split your flat’s 192.168.1.0/24 into 4 equal subnets so smart bulbs and guests stay separate from your study laptop.',
+   devQ:'How should flatmates’ phones and laptops on the Main Wi-Fi subnet get their IPv4 addresses?',
+   devOpts:[{t:'DHCP pool (e.g. .10–.60) so phones and laptops lease IPs automatically',ok:true,why:'End-user wireless clients should use DHCP so addresses are leased and reused automatically.'},
+            {t:'Static IP manually typed on every guest’s phone',ok:false,why:'Manual static IPs on transient phones cause errors and extra work.'},
+            {t:'Public IPv4 address for every smart bulb',ok:false,why:'Home LANs use private RFC 1918 space behind NAT, not public IPs for every device.'}]},
+
+  {id:'nb02',cat:'Home & Micro',name:'Home Office & Pico Lab',org:'Home Lab',base:'192.168.10.0',baseP:24,wantP:27,subIdx:1,need:'Up to 25 devices on your Electronics Workbench subnet (2nd subnet)',
+   story:'You want a dedicated workbench subnet for your Raspberry Pi, Pico W projects, local test server and laptop.',
+   devQ:'Your local test server and network printer sit on this workbench subnet. How should they be addressed?',
+   devOpts:[{t:'Predictable static private IPs (e.g. .35 and .36) outside the DHCP pool',ok:true,why:'Servers and peripherals need predictable static IPs so SSH and print jobs never break.'},
+            {t:'Short 1-hour DHCP leases',ok:false,why:'If the server IP changes when a lease expires, bookmarks and SSH scripts break.'},
+            {t:'The broadcast address (.63)',ok:false,why:'Broadcast addresses can never be assigned to a host.'}]},
+
+  {id:'nb03',cat:'Home & Micro',name:'Corner Coffee Shop',org:'Café',base:'192.168.20.0',baseP:24,wantP:26,subIdx:0,need:'Up to 50 customer phones on Café Guest Wi-Fi (1st subnet)',
+   story:'A busy London café needs separate subnets for customer Wi-Fi, till POS machines, staff devices and CCTV.',
+   devQ:'Customers walk in, browse for 30 minutes, and leave. Why is DHCP essential here?',
+   devOpts:[{t:'DHCP leases IPs for a short time and reuses them once customers leave',ok:true,why:'DHCP handles transient wireless users automatically and recycles expired leases.'},
+            {t:'DHCP turns private IPs into public IPs',ok:false,why:'NAT translates private to public — DHCP only leases local IP configuration.'},
+            {t:'DHCP replaces the default gateway',ok:false,why:'DHCP tells clients what the gateway is; the router interface is still the gateway.'}]},
+
+  {id:'nb04',cat:'Small',name:'Independent Bookshop',org:'Small Retail',base:'192.168.30.0',baseP:24,wantP:27,subIdx:0,need:'Up to 24 devices (tills, barcode scanners, stock server, office PCs)',
+   story:'A neighbourhood bookshop wants a clean /27 subnet for its shop-floor tills and back-office stock system.',
+   devQ:'Which IP should the shop’s router interface (default gateway) take in this first /27 subnet?',
+   devOpts:[{t:'192.168.30.1 (lowest usable) or 192.168.30.30 (highest usable)',ok:true,why:'Gateways typically use either the lowest or highest usable host address for a consistent pattern.'},
+            {t:'192.168.30.0 (network address)',ok:false,why:'The network address identifies the subnet and cannot be assigned to a router interface.'},
+            {t:'192.168.30.32 (next subnet)',ok:false,why:'.32 is the network address of the SECOND subnet, outside this LAN.'}]},
+
+  {id:'nb05',cat:'Small',name:'Family Dental Clinic',org:'Small Medical',base:'192.168.40.0',baseP:24,wantP:27,subIdx:2,need:'Up to 28 devices for Reception & Patient Records (3rd subnet)',
+   story:'A dental practice isolates X-ray equipment, staff laptops and reception into separate /27 subnets.',
+   devQ:'The clinic’s managed switch needs remote monitoring and SSH access. How should it be addressed?',
+   devOpts:[{t:'Predictable static private IP (e.g. .66) as an intermediary device',ok:true,why:'Intermediary devices (switches, APs) need predictable static IPs for management, monitoring and security.'},
+            {t:'Public IPv4 in the DMZ',ok:false,why:'Management interfaces of internal switches should never be exposed directly to the public internet.'},
+            {t:'Random DHCP lease',ok:false,why:'Monitoring systems would lose track of the switch if its IP changed.'}]},
+
+  {id:'nb06',cat:'Small',name:'Indie Game Studio',org:'Small Tech',base:'192.168.50.0',baseP:24,wantP:26,subIdx:1,need:'Up to 55 developer workstations, build servers and test consoles (2nd subnet)',
+   story:'A 25-person studio is growing fast and plans for 55 hosts on its main dev subnet.',
+   devQ:'The studio’s internal Git & build server must be reached by 3 remote artists working from home, without exposing it publicly. What is best?',
+   devOpts:[{t:'Give the server a static private IP and let remote staff connect over a VPN',ok:true,why:'Internal-only servers keep private intranet IPs; a VPN gives remote users safe internal access.'},
+            {t:'Assign the Git server a public IPv4 with open access',ok:false,why:'Internal servers should not be publicly exposed when only staff need them.'},
+            {t:'Use APIPA 169.254.0.10',ok:false,why:'APIPA cannot be routed over the internet or a VPN.'}]},
+
+  {id:'nb07',cat:'Small',name:'Neighbourhood Public Library',org:'Library',base:'192.168.60.0',baseP:24,wantP:26,subIdx:2,need:'Up to 58 public desktop PCs and study laptops (3rd subnet)',
+   story:'The local library runs separate subnets for Public PCs, Staff Desks, Wi-Fi and Printers.',
+   devQ:'Library staff add 3 shared printers to the subnet. What addressing choice keeps printing reliable?',
+   devOpts:[{t:'Static private IPs in a reserved part of the subnet (e.g. .131–.133)',ok:true,why:'Peripherals like shared printers need fixed, predictable static addresses.'},
+            {t:'Dynamic DHCP leases from the public PC pool',ok:false,why:'If a printer’s IP changes, every public PC loses its printer queue.'},
+            {t:'The broadcast address .191',ok:false,why:'Broadcast cannot be assigned to a printer.'}]},
+
+  {id:'nb08',cat:'Small',name:'Primary School LAN',org:'School',base:'192.168.70.0',baseP:24,wantP:25,subIdx:0,need:'Up to 110 classroom tablets, interactive whiteboards and teacher laptops (1st subnet)',
+   story:'A primary school splits 192.168.70.0/24 in half: Classrooms on the first /25, Admin & Wi-Fi on the second.',
+   devQ:'If the school later changes the subnetting scheme from /25 to /26, what must happen for DHCP tablets?',
+   devOpts:[{t:'Reconfigure the DHCP server with the new subnets and have tablets renew their IPs',ok:true,why:'Changing subnets requires updating the DHCP scopes and renewing client leases.'},
+            {t:'Tablets automatically guess the new mask without DHCP changes',ok:false,why:'Clients only get the new mask once DHCP is reconfigured and they renew.'},
+            {t:'Change every tablet’s MAC address',ok:false,why:'MAC addresses are hardware Layer 2 IDs and do not depend on IPv4 subnets.'}]},
+
+  {id:'nb09',cat:'Small',name:'Town Branch Office',org:'Branch Office',base:'192.168.80.0',baseP:24,wantP:28,subIdx:3,need:'Up to 12 staff PCs and VoIP phones in a compact branch (4th subnet)',
+   story:'A small high-street branch has 10 desks plus a printer and switch, so /28 keeps each department tidy.',
+   devQ:'Why is a consistent addressing pattern (e.g. .1 gateway, .2 switch, .3 printer, .5+ DHCP) recommended across all branches?',
+   devOpts:[{t:'It prevents duplicate IPs, simplifies firewall filtering and makes documentation clear',ok:true,why:'A set allocation pattern makes adding devices, filtering traffic and troubleshooting much easier.'},
+            {t:'It doubles the number of usable host bits',ok:false,why:'A numbering pattern does not change how many bits are in the subnet.'},
+            {t:'It removes the need for a default gateway',ok:false,why:'Subnets still need a router gateway to reach other networks.'}]},
+
+  {id:'nb10',cat:'Small',name:'Small Accounting Firm',org:'Small Office',base:'192.168.90.0',baseP:24,wantP:28,subIdx:1,need:'Up to 14 devices in the Finance Audit team (2nd subnet)',
+   story:'An accounting firm isolates its 10-person audit team into a tight /28 subnet with strict firewall rules.',
+   devQ:'Which address range is the usable host range for this 2nd /28 subnet (192.168.90.16/28)?',
+   devOpts:[{t:'192.168.90.17 to 192.168.90.30 (14 usable hosts)',ok:true,why:'Network is .16, broadcast is .31, so usable hosts are .17–.30.'},
+            {t:'192.168.90.16 to 192.168.90.31 (16 usable hosts)',ok:false,why:'.16 is the network address and .31 is broadcast — subtract 2 for usable hosts.'},
+            {t:'192.168.90.32 to 192.168.90.47',ok:false,why:'That is the THIRD /28 subnet, not the second.'}]},
+
+  {id:'nb11',cat:'Medium',name:'Boutique Hotel Network',org:'Hospitality',base:'172.16.10.0',baseP:24,wantP:26,subIdx:1,need:'Up to 55 guest room devices on Floor 2 (2nd subnet)',
+   story:'A 4-floor boutique hotel uses 172.16.x.x private space with separate subnets per floor plus Reception.',
+   devQ:'Guest room wireless access points (APs) are intermediary devices. How should they receive IPv4 addresses?',
+   devOpts:[{t:'Predictable static private IPs on a management range',ok:true,why:'Intermediary devices (APs, switches) need static IPs for monitoring, security and management.'},
+            {t:'From the guest Wi-Fi DHCP pool',ok:false,why:'Putting AP management in the guest DHCP pool is insecure and breaks monitoring.'},
+            {t:'Public IPv4 addresses for every AP',ok:false,why:'Internal APs should use private management IPs.'}]},
+
+  {id:'nb12',cat:'Medium',name:'Fitness Gym & Leisure Centre',org:'Medium Business',base:'172.16.20.0',baseP:24,wantP:26,subIdx:0,need:'Up to 60 member phones on Gym Wi-Fi (1st subnet)',
+   story:'A leisure centre separates Member Wi-Fi, Turnstile Access Control, Reception PCs and CCTV cameras.',
+   devQ:'Why does a /26 subnet (62 usable hosts) fit 60 member phones while /27 does not?',
+   devOpts:[{t:'/27 only gives 30 usable hosts (2⁵ − 2), whereas /26 gives 62 usable hosts (2⁶ − 2)',ok:true,why:'Always pick the smallest prefix where 2^h − 2 ≥ required hosts.'},
+            {t:'/27 has 64 hosts, which is too big',ok:false,why:'/27 has 5 free bits → 32 total, 30 usable — not 64.'},
+            {t:'/26 has 26 usable hosts',ok:false,why:'26 is the locked network bits, leaving 6 free host bits (62 usable).'}]},
+
+  {id:'nb13',cat:'Medium',name:'Regional Logistics Warehouse',org:'Logistics',base:'172.16.32.0',baseP:22,wantP:24,subIdx:2,need:'Up to 220 handheld barcode scanners and packing stations (3rd /24 subnet)',
+   story:'A logistics hub is allocated 172.16.32.0/22 (4 × /24 blocks: .32, .33, .34, .35) for Dispatch, Packing, Office and Fleet.',
+   devQ:'Why is 172.16.34.0/24 considered a PRIVATE intranet network?',
+   devOpts:[{t:'It sits inside 172.16.0.0–172.31.255.255 (172.16.0.0/12)',ok:true,why:'RFC 1918 private Class B space runs from 172.16.0.0 to 172.31.255.255.'},
+            {t:'Any address starting with 172 is private',ok:false,why:'Careful! Only 172.16 through 172.31 are private — 172.32+ is public.'},
+            {t:'All /24 subnets are private',ok:false,why:'Prefix length does not decide private vs public; the IP range does.'}]},
+
+  {id:'nb14',cat:'Enterprise & DMZ',name:'Web Agency Public DMZ',org:'Public DMZ (VLSM)',base:'203.0.113.0',baseP:26,wantP:28,subIdx:1,need:'Up to 12 public-facing web, mail and DNS servers in a DMZ (2nd /28)',
+   story:'An agency has scarce public IPv4 space (203.0.113.0/26) for its DMZ and uses VLSM to avoid wasting public IPs.',
+   devQ:'Why is VLSM and strict address conservation critical in this DMZ?',
+   devOpts:[{t:'DMZ servers use scarce public IPv4 addresses (often with NAT), so tight subnets avoid waste',ok:true,why:'Public IPv4 space is limited and costly — VLSM sizes each DMZ subnet tightly.'},
+            {t:'DMZs cannot use subnet masks bigger than /24',ok:false,why:'DMZs commonly use small masks like /28 or /29 to conserve addresses.'},
+            {t:'Public servers must use DHCP',ok:false,why:'Public servers need fixed, predictable static addresses.'}]},
+
+  {id:'nb15',cat:'Medium',name:'Sixth Form College',org:'College',base:'172.16.64.0',baseP:21,wantP:23,subIdx:1,need:'Up to 450 student PCs in the Computing & Media Wing (2nd /23)',
+   story:'A sixth form college splits 172.16.64.0/21 into /23 blocks (510 usable hosts each) for its 4 teaching wings.',
+   devQ:'In a /23 subnet, which octet is the "interesting" octet where the jump happens?',
+   devOpts:[{t:'The 3rd octet (jump of 2: .64–.65, .66–.67, .68–.69…)',ok:true,why:'/23 has 16 locked bits in octets 1–2 and 7 locked bits in octet 3 → 2^(8−7) = jump of 2 in octet 3.'},
+            {t:'The 4th octet (jump of 2)',ok:false,why:'Octet 4 is completely free (all 8 bits are host bits, 0–255).'},
+            {t:'The 2nd octet',ok:false,why:'Octets 1 and 2 are completely locked (255.255.x.x).'}]},
+
+  {id:'nb16',cat:'Medium',name:'Medium Tech Company HQ',org:'Medium Company',base:'172.16.100.0',baseP:23,wantP:25,subIdx:2,need:'Up to 100 staff workstations in the Engineering Department (3rd /25)',
+   story:'A growing 300-person SaaS company divides 172.16.100.0/23 into four /25 subnets (126 usable hosts each).',
+   devQ:'When planning this HQ addressing scheme, what should the admin do BEFORE subnetting?',
+   devOpts:[{t:'Run a requirements study: count subnets, hosts per subnet, growth room, intranet vs DMZ',ok:true,why:'Always plan the whole addressing scheme and growth needs before carving up subnets.'},
+            {t:'Assign random static IPs first and add a mask later',ok:false,why:'Unplanned static IPs lead to duplicates and painful renumbering.'},
+            {t:'Give every department a /30',ok:false,why:'/30 only holds 2 usable hosts — nowhere near 100 workstations.'}]},
+
+  {id:'nb17',cat:'Large & Uni',name:'Regional Hospital Wing',org:'Hospital',base:'10.10.0.0',baseP:20,wantP:22,subIdx:1,need:'Up to 900 clinical tablets, ward monitors and nurse workstations (2nd /22)',
+   story:'A regional hospital uses 10.10.0.0/20 private space and allocates /22 blocks (1,022 usable hosts) per clinical wing.',
+   devQ:'Hospital imaging servers (X-ray/MRI PACS) store patient scans internally. How should they be addressed?',
+   devOpts:[{t:'Static private intranet IPs following a documented pattern, never public',ok:true,why:'Critical internal servers need predictable static private IPs for reliability and security.'},
+            {t:'Dynamic DHCP leases',ok:false,why:'Medical imaging systems require fixed static addresses.'},
+            {t:'Public IPv4 addresses',ok:false,why:'Internal patient scan servers must stay private inside the hospital intranet.'}]},
+
+  {id:'nb18',cat:'Large & Uni',name:'Solent University CS Building',org:'University',base:'10.20.0.0',baseP:16,wantP:22,subIdx:0,need:'Up to 800 lab PCs and Eduroam Wi-Fi devices in the Computer Science building (1st /22)',
+   story:'Your university allocates 10.20.0.0/16 to the campus and gives the CS building its own /22 block (1,022 usable hosts).',
+   devQ:'Why is 10.0.0.0/8 so popular for large university intranets?',
+   devOpts:[{t:'It is private RFC 1918 space with over 16 million host addresses, giving huge room for growth',ok:true,why:'10.0.0.0/8 has 24 host bits (16,777,214 usable hosts), making intranet planning flexible.'},
+            {t:'It is routable on the public internet without NAT',ok:false,why:'10.0.0.0/8 is private and dropped by public internet routers.'},
+            {t:'It only allows /8 masks',ok:false,why:'You can subnet 10.0.0.0/8 into any smaller mask like /16, /22, /24 or /30.'}]},
+
+  {id:'nb19',cat:'Large & Uni',name:'University Halls of Residence',org:'Student Halls',base:'10.30.0.0',baseP:16,wantP:21,subIdx:1,need:'Up to 1,800 student phones, laptops and consoles across North Block (2nd /21)',
+   story:'Student halls have heavy wireless turnover every term, so each residential block gets a /21 (2,046 usable hosts).',
+   devQ:'What two automatic methods can IPv6 student devices use alongside IPv4 DHCP on campus Wi-Fi?',
+   devOpts:[{t:'DHCPv6 or SLAAC',ok:true,why:'IPv6 end-user clients obtain addressing via DHCPv6 or SLAAC (Stateless Address Autoconfiguration).'},
+            {t:'ARP or APIPA',ok:false,why:'ARP and APIPA are IPv4 mechanisms, not IPv6 address assignment.'},
+            {t:'Static NAT only',ok:false,why:'NAT is not how IPv6 clients obtain their addresses.'}]},
+
+  {id:'nb20',cat:'Large & Uni',name:'Large Retail Chain HQ',org:'Large Company',base:'10.40.0.0',baseP:16,wantP:20,subIdx:2,need:'Up to 3,500 head-office staff devices and terminals (3rd /20)',
+   story:'A national retail chain splits 10.40.0.0/16 into /20 regional blocks (4,094 usable hosts each).',
+   devQ:'Why do network admins plan static vs DHCP ranges clearly in a 4,000-host subnet?',
+   devOpts:[{t:'To prevent duplicate IP conflicts and make security filtering and monitoring easy',ok:true,why:'Clear separation of static and DHCP ranges stops duplicates and helps monitor performance and security.'},
+            {t:'Because routers cannot forward packets from DHCP hosts',ok:false,why:'Routers forward packets identically whether a host used DHCP or static.'},
+            {t:'Because Class A networks do not support DHCP',ok:false,why:'DHCP works on any IPv4 subnet size.'}]},
+
+  {id:'nb21',cat:'Enterprise & DMZ',name:'National Bank Branch WAN Link',org:'WAN Point-to-Point',base:'10.50.0.0',baseP:24,wantP:30,subIdx:2,need:'Exact point-to-point serial/fibre WAN link between HQ Router and Branch Router (3rd /30)',
+   story:'Banks connect hundreds of branches with /30 point-to-point links so every router-to-router link uses only 2 usable IPs.',
+   devQ:'Why does a /30 subnet give exactly 2 usable host addresses?',
+   devOpts:[{t:'32 − 30 = 2 free bits → 2² = 4 total addresses, minus 2 (network & broadcast) = 2 usable',ok:true,why:'Two usable addresses fit two router interfaces with zero wasted host IPs.'},
+            {t:'Because /30 has 30 free bits',ok:false,why:'/30 locks 30 bits for the network, leaving only 2 free host bits.'},
+            {t:'Because routers do not need a network address',ok:false,why:'Every /30 still has a network address and a broadcast address.'}]},
+
+  {id:'nb22',cat:'Enterprise & DMZ',name:'Global ISP & Cloud Campus',org:'Enterprise / ISP',base:'10.100.0.0',baseP:16,wantP:19,subIdx:0,need:'Up to 7,500 cloud infrastructure hosts in Region UK-South (1st /19)',
+   story:'A massive ISP and cloud operator runs out of even 10.0.0.0/8 across global customers and mergers, while managing /19 regional pods.',
+   devQ:'Why are large ISPs and global enterprises migrating to IPv6?',
+   devOpts:[{t:'Because even private IPv4 (10.0.0.0/8) is not large enough for their scale and public IPv4 is exhausted',ok:true,why:'Huge enterprises and ISPs outgrow private IPv4 space, making IPv6 essential for long-term growth.'},
+            {t:'Because IPv4 cannot be subnetted below /24',ok:false,why:'IPv4 can be subnetted anywhere from /1 to /32.'},
+            {t:'Because IPv6 removes the need for switches and routers',ok:false,why:'IPv6 networks still use switches and routers.'}]}
+];
+
+function v6ScenarioMath(sc){
+  const baseInt=ipToInt(sc.base);
+  const blkSize=Math.pow(2,32-sc.wantP);
+  const netInt=(baseInt+sc.subIdx*blkSize)>>>0;
+  return subnetCalc(netInt,sc.wantP);
+}
+
+VIEWS.netbuilder=function(arg){
+  arg=arg||{};
+  if(arg.id){
+    const sc=V6_SCENARIOS.find(x=>x.id===arg.id);
+    if(sc){renderNbMission(sc);return;}
+  }
+  const V6=v6State();
+  const doneCount=V6_SCENARIOS.filter(s=>V6.nb[s.id]).length;
+  const cat=arg.cat||'All';
+  const cats=['All','Home & Micro','Small','Medium','Large & Uni','Enterprise & DMZ'];
+  const list=cat==='All'?V6_SCENARIOS:V6_SCENARIOS.filter(s=>s.cat===cat);
+
+  $('#main').innerHTML=
+    modHead('map','Network Builder (22 Scenarios)',6,['subnet'],'<span class="chip ok">'+doneCount+'/'+V6_SCENARIOS.length+' built</span>')
+    +'<p class="lead">Game inside the game: pick a real-world place — from a home LAN or café to Solent University or a bank WAN — choose its prefix and mask, calculate the subnet, and assign device addresses.</p>'
+    +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">'
+    +cats.map(c=>'<button class="btn sm '+(c===cat?'blue':'ghost')+'" data-nbcat="'+esc(c)+'">'+esc(c)+(c==='All'?' ('+V6_SCENARIOS.length+')':'')+'</button>').join('')
+    +'<span class="spacer"></span><button class="btn sm ghost" id="nbBackLab">Back to IPv4 Master Lab</button>'
+    +'</div>'
+    +'<div class="nbgrid">'
+    +list.map((s,i)=>{
+      const done=!!V6.nb[s.id];
+      const m=v6ScenarioMath(s);
+      return '<button class="nbcard '+(done?'done':'')+'" data-nbid="'+s.id+'">'
+        +'<div class="row"><span class="chip">'+esc(s.cat)+'</span><span class="spacer"></span>'+(done?'<span class="chip ok">Built</span>':'<span class="chip t">4 steps</span>')+'</div>'
+        +'<h4>'+esc(s.name)+'</h4>'
+        +'<p>'+esc(s.need)+'</p>'
+        +'<div class="small mono muted">Base: '+s.base+'/'+s.baseP+' → Target /'+s.wantP+' ('+m.hosts.toLocaleString('en-GB')+' hosts)</div>'
+        +'</button>';
+    }).join('')
+    +'</div>';
+
+  $$('[data-nbcat]').forEach(b=>b.onclick=()=>go('netbuilder',{cat:b.dataset.nbcat}));
+  $$('[data-nbid]').forEach(b=>b.onclick=()=>go('netbuilder',{id:b.dataset.nbid}));
+  $('#nbBackLab').onclick=()=>go('ipv4lab',{tab:'bitlab'});
+};
+TRACK.netbuilder=a=>a&&a.id?'Network Builder':'Network Builder (22 Scenarios)';
+
+function renderNbMission(sc){
+  const m=v6ScenarioMath(sc);
+  let step=1;
+  const stDone={1:false,2:false,3:false,4:false};
+
+  function draw(){
+    const idx=V6_SCENARIOS.findIndex(x=>x.id===sc.id);
+    const nextSc=V6_SCENARIOS[(idx+1)%V6_SCENARIOS.length];
+    $('#main').innerHTML=
+      modHead('map',esc(sc.name),5,['subnet'],'<span class="chip">'+esc(sc.org)+'</span>')
+      +'<div class="row" style="margin-bottom:8px;gap:8px"><button class="btn sm ghost" id="nbListBtn">All 22 scenarios</button><span class="chip">Base: <b class="mono">'+sc.base+'/'+sc.baseP+'</b></span><span class="chip">Subnet #'+(sc.subIdx+1)+'</span></div>'
+      +'<div class="panel" style="margin-bottom:10px"><p style="margin:0 0 4px"><b>Brief:</b> '+esc(sc.story)+'</p><p class="small muted" style="margin:0"><b>Requirement:</b> '+esc(sc.need)+'</p></div>'
+      +'<div class="nbsteps">'
+      +'<span class="nbstep '+(step===1?'on':stDone[1]?'ok':'')+'">1. Prefix</span>'
+      +'<span class="nbstep '+(step===2?'on':stDone[2]?'ok':'')+'">2. Decimal Mask</span>'
+      +'<span class="nbstep '+(step===3?'on':stDone[3]?'ok':'')+'">3. Subnet Addresses</span>'
+      +'<span class="nbstep '+(step===4?'on':stDone[4]?'ok':'')+'">4. Device Assignment</span>'
+      +'</div>'
+      +'<div class="panel" id="nbStage"></div>';
+
+    $('#nbListBtn').onclick=()=>go('netbuilder');
+    if(step===1) drawStep1();
+    else if(step===2) drawStep2();
+    else if(step===3) drawStep3();
+    else drawStep4(nextSc);
+  }
+
+  function drawStep1(){
+    const p=sc.wantP;
+    const cand=[p, Math.max(8,p-1), Math.min(30,p+1), Math.min(30,p+2)].filter((v,i,a)=>a.indexOf(v)===i);
+    if(cand.length<4)cand.push(Math.max(8,p-2));
+    const opts=shuffle(cand.map(cp=>{
+      const h=Math.pow(2,32-cp)-2;
+      return {p:cp,t:'/'+cp+' ('+h.toLocaleString('en-GB')+' usable hosts per subnet)',ok:cp===p,
+        why:cp===p?'32 − '+p+' = '+(32-p)+' free bits → 2^'+(32-p)+' − 2 = '+m.hosts.toLocaleString('en-GB')+' usable hosts. Fits the brief tightly without waste!'
+          :(cp>p?'/'+cp+' only gives '+h.toLocaleString('en-GB')+' usable hosts — too small for the requirement!':'/'+cp+' gives '+h.toLocaleString('en-GB')+' hosts — bigger than needed and wastes address space.')};
+    }));
+    let answered=false;
+    $('#nbStage').innerHTML=
+      '<div class="row" style="margin-bottom:6px"><b>Step 1: Choose the right prefix</b><span class="spacer"></span><button class="btn sm ghost" id="s1HintBtn">Show hint</button></div>'
+      +'<p class="small muted">Pick the smallest subnet prefix that fits: <b>'+esc(sc.need)+'</b></p>'
+      +'<div id="s1Hint" class="v6hint" style="display:none"><b>Hint:</b> Free host bits = <code>32 − prefix</code>. Check <code>2^(free bits) − 2</code> and pick the smallest one that is big enough!</div>'
+      +'<div>'+opts.map((o,i)=>'<button class="opt" data-s1="'+i+'"><span>'+esc(o.t)+'</span></button>').join('')+'</div>'
+      +'<div id="s1Ex"></div>';
+    $('#s1HintBtn').onclick=()=>{$('#s1Hint').style.display='block';};
+    $$('[data-s1]').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const o=opts[+b.dataset.s1];
+      $$('[data-s1]').forEach((el,k)=>{el.disabled=true;if(opts[k].ok)el.classList.add('right');else if(k===+b.dataset.s1)el.classList.add('wrong');});
+      if(o.ok){award(2);play('good');}else play('bad');
+      stDone[1]=true;
+      $('#s1Ex').innerHTML='<div class="explain '+(o.ok?'good':'bad')+'"><b>'+(o.ok?'Right prefix!':'Not quite:')+'</b> '+esc(o.why)+'</div>'
+        +v6BitBarHtml(m.net,sc.wantP)
+        +'<p style="margin-top:8px"><button class="btn primary" id="toS2">Continue to Step 2: Decimal Mask</button></p>';
+      $('#toS2').onclick=()=>{step=2;draw();};
+    });
+  }
+
+  function drawStep2(){
+    const p=sc.wantP;
+    const rightMask=m.s.mask;
+    const wrongM1=intToIp(maskOf(Math.max(8,p-1)));
+    const wrongM2=intToIp(maskOf(Math.min(30,p+1)));
+    const rangeTrap=m.s.net+'-'+m.s.bc;
+    const raw=[
+      {t:rightMask,ok:true,why:'/'+p+' has block size '+m.block+' in octet '+(m.idx+1)+'. 256 − '+m.block+' = '+(256-m.block)+', giving '+rightMask+'.'},
+      {t:wrongM1,ok:false,why:'That is the decimal mask for /'+Math.max(8,p-1)+', not /'+p+'.'},
+      {t:wrongM2,ok:false,why:'That is the decimal mask for /'+Math.min(30,p+1)+', not /'+p+'.'},
+      {t:rangeTrap,ok:false,why:'Watch out! That has a dash — it is an ADDRESS RANGE, not a decimal subnet mask. Masks start with 255.'}
+    ];
+    const opts=shuffle(raw);
+    let answered=false;
+    $('#nbStage').innerHTML=
+      '<div class="row" style="margin-bottom:6px"><b>Step 2: Match /'+p+' to its decimal subnet mask</b><span class="spacer"></span><button class="btn sm ghost" id="s2HintBtn">Show hint</button></div>'
+      +'<p class="small muted">Which option is the <b>decimal subnet mask</b> for <code>/'+p+'</code>?</p>'
+      +'<div id="s2Hint" class="v6hint" style="display:none"><b>Hint:</b> A decimal mask starts with <code>255</code> (never a dash!). In octet '+(m.idx+1)+', jump = '+m.block+', so mask octet = <code>256 − '+m.block+' = '+(256-m.block)+'</code>.</div>'
+      +'<div>'+opts.map((o,i)=>'<button class="opt" data-s2="'+i+'"><span>'+esc(o.t)+'</span></button>').join('')+'</div>'
+      +'<div id="s2Ex"></div>';
+    $('#s2HintBtn').onclick=()=>{$('#s2Hint').style.display='block';};
+    $$('[data-s2]').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const o=opts[+b.dataset.s2];
+      $$('[data-s2]').forEach((el,k)=>{el.disabled=true;if(opts[k].ok)el.classList.add('right');else if(k===+b.dataset.s2)el.classList.add('wrong');});
+      if(o.ok){award(2);play('good');}else play('bad');
+      stDone[2]=true;
+      $('#s2Ex').innerHTML='<div class="explain '+(o.ok?'good':'bad')+'"><b>'+(o.ok?'Correct mask!':'Watch out:')+'</b> '+esc(o.why)+'</div>'
+        +'<p style="margin-top:8px"><button class="btn primary" id="toS3">Continue to Step 3: Subnet Addresses</button></p>';
+      $('#toS3').onclick=()=>{step=3;draw();};
+    });
+  }
+
+  function drawStep3(){
+    $('#nbStage').innerHTML=
+      '<div class="row" style="margin-bottom:6px"><b>Step 3: Calculate Subnet #'+(sc.subIdx+1)+' ('+m.s.net+'/'+sc.wantP+')</b><span class="spacer"></span><button class="btn sm ghost" id="s3HintBtn">Show hint</button></div>'
+      +'<p class="small muted">Base network is <code>'+sc.base+'/'+sc.baseP+'</code> split into <code>/'+sc.wantP+'</code> (jump of <b>'+m.block+'</b> in octet '+(m.idx+1)+'). Fill the 4 key addresses for <b>Subnet #'+(sc.subIdx+1)+'</b>.</p>'
+      +'<div id="s3Hint" class="v6hint" style="display:none"><b>Hint:</b><br>'
+      +'• <b>Network</b> = start of Subnet #'+(sc.subIdx+1)+' ('+(sc.subIdx===0?'same as base '+sc.base:'jump '+sc.subIdx+' block(s) of '+m.block+' in octet '+(m.idx+1))+').<br>'
+      +'• <b>First usable</b> = Network + 1 (never the block size!).<br>'
+      +'• <b>Broadcast</b> = Next subnet start − 1.<br>'
+      +'• <b>Last usable</b> = Broadcast − 1.</div>'
+      +'<div class="ws">'
+      +'<div class="wsrow"><label>Network address (block start)</label><input id="inNet" placeholder="e.g. '+sc.base+'"></div>'
+      +'<div class="wsrow"><label>First usable host (network + 1)</label><input id="inFirst" placeholder="e.g. x.x.x.1"></div>'
+      +'<div class="wsrow"><label>Last usable host (broadcast − 1)</label><input id="inLast" placeholder="e.g. x.x.x.62"></div>'
+      +'<div class="wsrow"><label>Broadcast address (next block − 1)</label><input id="inBc" placeholder="e.g. x.x.x.63"></div>'
+      +'</div>'
+      +'<div class="row" style="margin-top:10px;gap:8px"><button class="btn primary" id="s3Check">Check addresses</button><button class="btn ghost sm" id="s3Fill">Reveal &amp; explain</button></div>'
+      +'<div id="s3Ex" style="margin-top:8px"></div>';
+
+    $('#s3HintBtn').onclick=()=>{$('#s3Hint').style.display='block';};
+    function verify(reveal){
+      const fields=[
+        {id:'inNet',want:m.s.net,lbl:'Network'},
+        {id:'inFirst',want:m.s.first,lbl:'First usable'},
+        {id:'inLast',want:m.s.last,lbl:'Last usable'},
+        {id:'inBc',want:m.s.bc,lbl:'Broadcast'}
+      ];
+      let okCount=0;
+      const notes=[];
+      fields.forEach(f=>{
+        const el=$('#'+f.id);
+        if(reveal)el.value=f.want;
+        const v=normIp(el.value);
+        const ok=v===f.want;
+        el.classList.remove('okf','badf');
+        el.classList.add(ok?'okf':'badf');
+        if(ok)okCount++;
+        else{
+          let extra='';
+          if(f.id==='inFirst'&&v===intToIp((m.net+m.size)>>>0))extra=' (You typed the next block start / block size! First usable is always Network + 1.)';
+          if(f.id==='inBc'&&v===intToIp((m.net+m.size)>>>0))extra=' (That is the NEXT subnet’s network address! Broadcast is next block minus 1.)';
+          notes.push('<li><b>'+f.lbl+':</b> expected <code>'+f.want+'</code>'+extra+'</li>');
+        }
+      });
+      const allOk=okCount===4;
+      if(allOk&&!reveal){award(4);play('good');}else if(!reveal)play('bad');
+      stDone[3]=true;
+      $('#s3Ex').innerHTML='<div class="explain '+(allOk?'good':'bad')+'"><b>'+(reveal?'Here is the full breakdown:':allOk?'All 4 addresses spot on!':okCount+'/4 correct.')+'</b>'
+        +(notes.length?'<ul>'+notes.join('')+'</ul>':'')
+        +v6NumLineHtml(m)+'</div>'
+        +'<p style="margin-top:8px"><button class="btn primary" id="toS4">Continue to Step 4: Device Assignment</button></p>';
+      $('#toS4').onclick=()=>{step=4;draw();};
+    }
+    $('#s3Check').onclick=()=>verify(false);
+    $('#s3Fill').onclick=()=>verify(true);
+  }
+
+  function drawStep4(nextSc){
+    const opts=shuffle(sc.devOpts);
+    let answered=false;
+    $('#nbStage').innerHTML=
+      '<div class="row" style="margin-bottom:6px"><b>Step 4: Assign devices (11.9.2)</b><span class="spacer"></span><span class="chip ok">Final step</span></div>'
+      +'<p class="qtext">'+esc(sc.devQ)+'</p>'
+      +'<div>'+opts.map((o,i)=>'<button class="opt" data-s4="'+i+'"><span>'+esc(o.t)+'</span></button>').join('')+'</div>'
+      +'<div id="s4Ex"></div>';
+    $$('[data-s4]').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const o=opts[+b.dataset.s4];
+      $$('[data-s4]').forEach((el,k)=>{el.disabled=true;if(opts[k].ok)el.classList.add('right');else if(k===+b.dataset.s4)el.classList.add('wrong');});
+      const V6=v6State();
+      V6.nb[sc.id]=true;save();
+      stDone[4]=true;
+      if(o.ok){award(6);play('level');}else{award(2);play('bad');}
+      const rightOpt=opts.find(x=>x.ok);
+      $('#s4Ex').innerHTML='<div class="explain '+(o.ok?'good':'bad')+'"><b>'+(o.ok?'Network built!':'Good effort — note this rule:')+'</b> '+esc(o.why)+(o.ok?'':'<br><b>Best practice:</b> '+esc(rightOpt.t)+' — '+esc(rightOpt.why))+'</div>'
+        +'<div class="v6hint" style="margin-top:8px"><b>Your completed blueprint for '+esc(sc.name)+':</b><br>'
+        +'Subnet: <code>'+m.s.net+'/'+sc.wantP+'</code> · Mask: <code>'+m.s.mask+'</code> · Gateway: <code>'+m.s.first+'</code> · Usable range: <code>'+m.s.first+'–'+m.s.last+'</code> ('+m.hosts.toLocaleString('en-GB')+' hosts) · Broadcast: <code>'+m.s.bc+'</code></div>'
+        +'<p class="row" style="margin-top:10px;gap:8px"><button class="btn primary" id="nbNextSc">Next scenario: '+esc(nextSc.name)+'</button><button class="btn ghost" id="nbBackAll">All 22 scenarios</button></p>';
+      $('#nbNextSc').onclick=()=>go('netbuilder',{id:nextSc.id});
+      $('#nbBackAll').onclick=()=>go('netbuilder');
+    });
+  }
+
+  draw();
+}
+/* ================= v6: New Interactive OSI Games (Packet Inspector, Layer Detective, Card Match, Hop Simulator) ================= */
+const V6_OSI_COL={7:'#f472b6',6:'#c084fc',5:'#a78bfa',4:'#60a5fa',3:'#22d3ee',2:'#4ade80',1:'#fbbf24'};
+const V6_OSI_NAME={7:'Application',6:'Presentation',5:'Session',4:'Transport',3:'Network',2:'Data Link',1:'Physical'};
+const V6_OSI_PDU={7:'Data',6:'Data',5:'Data',4:'Segment / Datagram',3:'Packet',2:'Frame',1:'Bits'};
+
+VIEWS.osiv6=function(arg){
+  arg=arg||{};
+  const tab=arg.tab||'inspector';
+  const tabs=[
+    ['inspector','1. Packet Inspector'],
+    ['detective','2. Layer Detective'],
+    ['match','3. OSI Card Match'],
+    ['hops','4. Hop Layer Simulator']
+  ];
+  $('#main').innerHTML=
+    modHead('layers','OSI Interactive Arcade',5,['osi'],'<span class="chip ok">4 new v6 games</span>')
+    +'<div class="tabs">'+tabs.map(([k,n])=>'<button class="tab '+(k===tab?'on':'')+'" data-o6tab="'+k+'">'+n+'</button>').join('')+'</div>'
+    +'<div id="o6Body"></div>';
+  $$('[data-o6tab]').forEach(b=>b.onclick=()=>go('osiv6',{tab:b.dataset.o6tab}));
+  if(tab==='inspector') renderOsiInspector();
+  else if(tab==='detective') renderOsiDetective();
+  else if(tab==='match') renderOsiMatch();
+  else renderOsiHops();
+};
+TRACK.osiv6=()=>'OSI Interactive Arcade';
+
+/* ---------- Game 1: Packet Inspector (Live Envelope Builder) ---------- */
+const V6_ENVELOPES=[
+  {title:'Loading an HTTPS webpage',desc:'Your browser requests https://learn.solent.ac.uk over Ethernet.',
+   steps:[
+     {l:7,prompt:'Layer 7 (Application): Which protocol creates the web request data?',hint:'Secure web browsing uses HTTP over TLS.',opts:[{t:'HTTPS (Data)',ok:true},{t:'ARP (Frame)',ok:false},{t:'ICMP (Packet)',ok:false}],why:'Layer 7 creates the user-facing web Data using HTTPS.'},
+     {l:4,prompt:'Layer 4 (Transport): Wrap the Data into a Segment with port 443. Which protocol?',hint:'Web pages need reliable delivery with acknowledgements.',opts:[{t:'TCP port 443 (Segment)',ok:true},{t:'UDP port 53 (Datagram)',ok:false},{t:'IPv4 (Packet)',ok:false}],why:'TCP adds port 443 and sequence numbers, turning Data into a Segment.'},
+     {l:3,prompt:'Layer 3 (Network): Wrap the Segment into a Packet with source and destination IPs.',hint:'Logical addressing and routing live at Layer 3.',opts:[{t:'IPv4 header (Packet)',ok:true},{t:'Ethernet MAC header (Frame)',ok:false},{t:'Copper voltage pulses (Bits)',ok:false}],why:'Layer 3 adds source and destination IP addresses, creating a Packet.'},
+     {l:2,prompt:'Layer 2 (Data Link): Wrap the Packet into a Frame for the local LAN link.',hint:'Ethernet uses hardware MAC addresses and an FCS trailer.',opts:[{t:'Ethernet MAC + FCS trailer (Frame)',ok:true},{t:'TCP port header (Segment)',ok:false},{t:'DNS query (Data)',ok:false}],why:'Layer 2 adds source/destination MAC addresses and an FCS error check, creating a Frame.'},
+     {l:1,prompt:'Layer 1 (Physical): Put the Frame onto the Cat6 Ethernet cable.',hint:'Cables carry raw 1s and 0s as electrical signals.',opts:[{t:'Electrical signals on copper (Bits)',ok:true},{t:'IPv4 routing table (Packet)',ok:false},{t:'TLS encryption (Data)',ok:false}],why:'Layer 1 converts the Frame into raw Bits (electrical pulses on copper).'}
+   ]},
+  {title:'DNS domain lookup',desc:'Your laptop asks the local DNS server for the IP of bbc.co.uk over Wi-Fi.',
+   steps:[
+     {l:7,prompt:'Layer 7 (Application): Which protocol asks "What IP is bbc.co.uk?"',hint:'Domain Name System translates names to IPs.',opts:[{t:'DNS query (Data)',ok:true},{t:'FTP (Data)',ok:false},{t:'DHCP (Data)',ok:false}],why:'DNS sits at Layer 7 and translates domain names into IP addresses.'},
+     {l:4,prompt:'Layer 4 (Transport): Standard DNS lookups are quick single messages. Which Transport protocol?',hint:'Fast, connectionless, port 53.',opts:[{t:'UDP port 53 (Datagram)',ok:true},{t:'TCP port 22 (Segment)',ok:false},{t:'ICMP (Packet)',ok:false}],why:'Standard DNS queries use UDP port 53 (Datagram) for speed.'},
+     {l:3,prompt:'Layer 3 (Network): Add your laptop IP and the DNS server IP.',hint:'IPv4/IPv6 headers live at Layer 3.',opts:[{t:'IPv4 header (Packet)',ok:true},{t:'Wi-Fi MAC header (Frame)',ok:false},{t:'Radio waves (Bits)',ok:false}],why:'Layer 3 builds the Packet with logical source and destination IP addresses.'},
+     {l:2,prompt:'Layer 2 (Data Link): Prepare the wireless frame for the Wi-Fi access point.',hint:'802.11 Wi-Fi frames use MAC addresses.',opts:[{t:'802.11 Wi-Fi MAC header (Frame)',ok:true},{t:'UDP port 53 (Datagram)',ok:false},{t:'HTTP GET (Data)',ok:false}],why:'Layer 2 wraps the Packet in an 802.11 wireless Frame.'},
+     {l:1,prompt:'Layer 1 (Physical): Transmit the Frame through the air.',hint:'Wi-Fi sends radio frequency waves.',opts:[{t:'Radio waves (Bits)',ok:true},{t:'Fibre light pulses (Packet)',ok:false},{t:'MAC table (Frame)',ok:false}],why:'Layer 1 transmits the raw Bits as radio waves.'}
+   ]},
+  {title:'SSH remote login to a switch',desc:'An admin connects securely to a managed switch CLI using SSH.',
+   steps:[
+     {l:7,prompt:'Layer 7 (Application): Which protocol provides encrypted remote CLI access?',hint:'Secure Shell replaces insecure Telnet.',opts:[{t:'SSH (Data)',ok:true},{t:'Telnet (Data)',ok:false},{t:'SMTP (Data)',ok:false}],why:'SSH (Layer 7) provides encrypted remote command-line management.'},
+     {l:4,prompt:'Layer 4 (Transport): Which protocol and well-known port does SSH use?',hint:'Reliable delivery on port 22.',opts:[{t:'TCP port 22 (Segment)',ok:true},{t:'UDP port 69 (Datagram)',ok:false},{t:'TCP port 80 (Segment)',ok:false}],why:'SSH uses TCP port 22 to guarantee every keystroke arrives in order.'},
+     {l:3,prompt:'Layer 3 (Network): Address the switch’s static management IP.',hint:'Routers forward Packets using IP addresses.',opts:[{t:'IPv4 header (Packet)',ok:true},{t:'Ethernet FCS (Frame)',ok:false},{t:'SSH key (Data)',ok:false}],why:'Layer 3 addresses the Packet to the switch’s management IP.'},
+     {l:2,prompt:'Layer 2 (Data Link): Frame the Packet with Ethernet MAC addresses.',hint:'Layer 2 handles hop-by-hop MAC addressing.',opts:[{t:'Ethernet MAC header + FCS (Frame)',ok:true},{t:'TCP port 22 (Segment)',ok:false},{t:'DNS record (Data)',ok:false}],why:'Layer 2 creates the Ethernet Frame for the local cable hop.'},
+     {l:1,prompt:'Layer 1 (Physical): Send the Bits out of the NIC port.',hint:'Physical medium carries raw 1s and 0s.',opts:[{t:'Electrical signals on UTP cable (Bits)',ok:true},{t:'Routing table (Packet)',ok:false},{t:'Session ID (Data)',ok:false}],why:'Layer 1 puts the Bits onto the physical wire.'}
+   ]},
+  {title:'Sending an email (SMTP)',desc:'Your mail client sends an email to your university mail server.',
+   steps:[
+     {l:7,prompt:'Layer 7 (Application): Which protocol sends outgoing email?',hint:'Simple Mail Transfer Protocol.',opts:[{t:'SMTP (Data)',ok:true},{t:'SNMP (Data)',ok:false},{t:'TFTP (Data)',ok:false}],why:'SMTP sends outgoing email at Layer 7 (SNMP is for network monitoring!).'},
+     {l:4,prompt:'Layer 4 (Transport): Email must arrive complete without missing words.',hint:'Reliable Transport protocol.',opts:[{t:'TCP port 25/587 (Segment)',ok:true},{t:'UDP port 53 (Datagram)',ok:false},{t:'ARP (Frame)',ok:false}],why:'TCP breaks the email Data into Segments and guarantees reliable delivery.'},
+     {l:3,prompt:'Layer 3 (Network): Add logical source and destination IP addresses.',hint:'Layer 3 PDU is a Packet.',opts:[{t:'IPv4 / IPv6 header (Packet)',ok:true},{t:'Ethernet header (Frame)',ok:false},{t:'Copper pulses (Bits)',ok:false}],why:'Layer 3 adds IP addresses to form a Packet.'},
+     {l:2,prompt:'Layer 2 (Data Link): Wrap for the first hop to the default gateway.',hint:'Destination MAC is the router’s LAN interface.',opts:[{t:'Ethernet Frame with gateway MAC',ok:true},{t:'SMTP header (Data)',ok:false},{t:'TCP ACK (Segment)',ok:false}],why:'Layer 2 frames the Packet with the local router’s MAC address.'},
+     {l:1,prompt:'Layer 1 (Physical): Convert the Frame to signals.',hint:'Bits on the wire.',opts:[{t:'Raw 1s and 0s as signals (Bits)',ok:true},{t:'IPv4 Packet',ok:false},{t:'TLS cipher',ok:false}],why:'Layer 1 transmits raw Bits over the medium.'}
+   ]}
+];
+
+function renderOsiInspector(){
+  let envIdx=0, stepIdx=0, built=[];
+  function draw(){
+    const env=V6_ENVELOPES[envIdx];
+    const done=stepIdx>=env.steps.length;
+    const st=done?null:env.steps[stepIdx];
+    const opts=st?shuffle(st.opts):[];
+    $('#o6Body').innerHTML=
+      '<p class="lead">Build the packet from Layer 7 down to Layer 1! Pick the right header and PDU at each layer to watch the envelope grow.</p>'
+      +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">'
+      +V6_ENVELOPES.map((e,i)=>'<button class="btn sm '+(i===envIdx?'blue':'ghost')+'" data-eidx="'+i+'">'+esc(e.title)+'</button>').join('')
+      +'</div>'
+      +'<div class="panel">'
+      +'<h3 style="margin:0 0 4px">'+esc(env.title)+'</h3>'
+      +'<p class="small muted" style="margin:0 0 10px">'+esc(env.desc)+'</p>'
+      +'<div class="envstack">'
+      +(built.length?built.map(b=>'<div class="envlayer" style="--c:'+V6_OSI_COL[b.l]+'"><span class="chip" style="border-color:'+V6_OSI_COL[b.l]+'">L'+b.l+' '+V6_OSI_NAME[b.l]+'</span><b>'+esc(b.t)+'</b><span class="small muted">— '+esc(b.why)+'</span></div>').join(''):'<div class="small muted">Your encapsulated packet stack will appear here as you build it from L7 down to L1…</div>')
+      +'</div>'
+      +(done
+        ?'<div class="explain good"><b>Envelope complete!</b> You wrapped Data → Segment/Datagram → Packet → Frame → Bits. When the receiver gets it, it unwraps the exact same layers going UP (L1 → L7).</div><p style="margin-top:8px"><button class="btn primary" id="envNext">Next packet mission</button></p>'
+        :'<div style="margin-top:12px"><div class="row" style="margin-bottom:6px"><b>'+esc(st.prompt)+'</b><span class="spacer"></span><button class="btn sm ghost" id="envHintBtn">Show hint</button></div>'
+         +'<div id="envHint" class="v6hint" style="display:none"><b>Hint:</b> '+esc(st.hint)+'</div>'
+         +'<div>'+opts.map((o,i)=>'<button class="opt" data-eo="'+i+'"><span>'+esc(o.t)+'</span></button>').join('')+'</div>'
+         +'<div id="envFb" style="margin-top:6px"></div></div>')
+      +'</div>';
+
+    $$('[data-eidx]').forEach(b=>b.onclick=()=>{envIdx=+b.dataset.eidx;stepIdx=0;built=[];draw();});
+    if($('#envHintBtn'))$('#envHintBtn').onclick=()=>{$('#envHint').style.display='block';};
+    if($('#envNext'))$('#envNext').onclick=()=>{envIdx=(envIdx+1)%V6_ENVELOPES.length;stepIdx=0;built=[];draw();};
+    $$('[data-eo]').forEach(b=>b.onclick=()=>{
+      const o=opts[+b.dataset.eo];
+      if(o.ok){
+        built.push({l:st.l,t:o.t,why:st.why});
+        stepIdx++;
+        award(2);play('good');
+        if(stepIdx>=env.steps.length){award(4);play('level');v6State().osiInsp++;save();}
+        draw();
+      }else{
+        play('bad');
+        b.classList.add('wrong');
+        $('#envFb').innerHTML='<div class="explain bad"><b>Not that one.</b> '+esc(st.hint)+'</div>';
+      }
+    });
+  }
+  draw();
+}
+
+/* ---------- Game 2: Layer Detective (Fault Lab) ---------- */
+const V6_FAULTS=[
+  {sym:'A desktop PC shows "Network cable unplugged" and the link light on the switch port is completely off.',layer:1,clue:'Copper UTP cable / NIC port',hint:'Physical cables, connectors and link lights belong at the very bottom layer.',why:'Layer 1 (Physical) handles cables, connectors, electrical signals and link lights.'},
+  {sym:'A switch port is racking up CRC / FCS frame check errors because of a duplex mismatch.',layer:2,clue:'Switch / Ethernet Frame (FCS)',hint:'Frames, MAC addresses and switches operate at this layer.',why:'Layer 2 (Data Link) checks frame integrity with FCS/CRC and runs on switches.'},
+  {sym:'A PC can ping devices on its own LAN, but cannot reach any other subnet because its default gateway IP is wrong.',layer:3,clue:'Router / IPv4 Packet',hint:'IP addresses, subnets and routing between networks live at this layer.',why:'Layer 3 (Network) handles logical IP addressing and routing across gateways.'},
+  {sym:'A firewall rule is blocking TCP port 443, so HTTPS web traffic fails even though ping (ICMP) works.',layer:4,clue:'TCP/UDP Ports (Segment)',hint:'Port numbers and TCP/UDP belong to the layer that delivers data to the right app.',why:'Layer 4 (Transport) manages TCP/UDP ports, segmentation and reliable delivery.'},
+  {sym:'A remote login session keeps dropping mid-conversation and fails to re-synchronise checkpoints.',layer:5,clue:'Session dialogue control',hint:'Starting, managing and ending dialogues between apps is this layer’s exact job.',why:'Layer 5 (Session) opens, manages, synchronises and closes communication sessions.'},
+  {sym:'A web browser shows a TLS/SSL encryption handshake error and cannot decode the compressed payload.',layer:6,clue:'Encryption, format & compression',hint:'Encryption (TLS), character encoding and compression happen just below Application.',why:'Layer 6 (Presentation) translates data formats, encrypts/decrypts and compresses data.'},
+  {sym:'Ping works and TCP port 80 connects, but the web server replies "HTTP 404 Not Found" for a typo in the URL.',layer:7,clue:'HTTP / DNS / SMTP (User apps)',hint:'The network worked fine — the problem is inside the user-facing web protocol itself.',why:'Layer 7 (Application) provides network services like HTTP, DNS and email directly to applications.'},
+  {sym:'A laptop gets an APIPA address (169.254.x.x) because the DHCP server service crashed, even though cabling is fine.',layer:7,clue:'DHCP application service',hint:'DHCP is a Layer 7 service that hands out Layer 3 config.',why:'DHCP runs at Layer 7 (Application) over UDP ports 67/68 to hand out IPv4 configuration.'},
+  {sym:'A router drops a packet because its TTL (Time to Live) hit 0 in a routing loop.',layer:3,clue:'IPv4 TTL / Router',hint:'TTL is an IP header field checked by routers.',why:'Layer 3 (Network) uses TTL inside the IP header and routes packets hop by hop.'},
+  {sym:'Two PCs on the same switch cannot talk because a static MAC address filter blocked one NIC.',layer:2,clue:'MAC address / Switch',hint:'Hardware MAC addresses live at Layer 2.',why:'Layer 2 (Data Link) uses burned-in MAC addresses to forward frames on a switch.'}
+];
+
+function renderOsiDetective(){
+  let idx=0, tries=0, solved=false;
+  function draw(){
+    const f=V6_FAULTS[idx%V6_FAULTS.length];
+    $('#o6Body').innerHTML=
+      '<p class="lead">Read the fault ticket and click the <b>broken OSI layer</b> on the tower. Miss once and you get a hint first!</p>'
+      +'<div class="panel">'
+      +'<div class="row" style="margin-bottom:8px"><span class="chip">Case '+((idx%V6_FAULTS.length)+1)+'/'+V6_FAULTS.length+'</span><span class="spacer"></span><button class="btn sm ghost" id="detHintBtn">Show hint</button></div>'
+      +'<div class="qtext">'+esc(f.sym)+'</div>'
+      +'<div id="detHint" class="v6hint" style="display:none"><b>Hint:</b> '+esc(f.hint)+'</div>'
+      +'<div style="margin:10px 0">'
+      +[7,6,5,4,3,2,1].map(n=>'<button class="ositowerbtn" style="--c:'+V6_OSI_COL[n]+'" data-dl="'+n+'"><span><b>Layer '+n+' — '+V6_OSI_NAME[n]+'</b></span><span class="small muted">PDU: '+V6_OSI_PDU[n]+'</span></button>').join('')
+      +'</div>'
+      +'<div id="detFb"></div>'
+      +'</div>';
+
+    $('#detHintBtn').onclick=()=>{$('#detHint').style.display='block';};
+    $$('[data-dl]').forEach(b=>b.onclick=()=>{
+      if(solved)return;
+      const pickL=+b.dataset.dl;
+      if(pickL===f.layer){
+        solved=true;
+        b.classList.add('ok');
+        award(tries===0?4:2);play('good');
+        v6State().osiDet++;save();
+        $('#detFb').innerHTML='<div class="explain good"><b>Case solved! Layer '+f.layer+' ('+V6_OSI_NAME[f.layer]+')</b> — Clue: <i>'+esc(f.clue)+'</i>. '+esc(f.why)+'</div>'
+          +'<p style="margin-top:8px"><button class="btn primary" id="detNext">Next fault case</button></p>';
+        $('#detNext').onclick=()=>{idx++;tries=0;solved=false;draw();};
+      }else{
+        tries++;
+        play('bad');
+        b.classList.add('bad');
+        $('#detHint').style.display='block';
+        $('#detFb').innerHTML='<div class="explain bad"><b>Not Layer '+pickL+' ('+V6_OSI_NAME[pickL]+').</b> Check the hint above and try another layer!</div>';
+      }
+    });
+  }
+  draw();
+}
+
+/* ---------- Game 3: OSI Card Match (Pair Grid) ---------- */
+const V6_MATCH_DECKS={
+  jobs:{title:'Layer ↔ Job',pairs:[
+    {l:'Layer 7 · Application',r:'Provides services to apps (HTTP, DNS, SMTP)',why:'L7 is closest to the user’s apps.'},
+    {l:'Layer 6 · Presentation',r:'Formats, encrypts (TLS) and compresses data',why:'L6 translates data formats and handles encryption.'},
+    {l:'Layer 5 · Session',r:'Starts, manages and ends app dialogues',why:'L5 keeps conversations open and synchronised.'},
+    {l:'Layer 4 · Transport',r:'Ports, segmentation, reliable (TCP) or fast (UDP)',why:'L4 separates app streams with port numbers.'},
+    {l:'Layer 3 · Network',r:'Logical IP addresses and routing between networks',why:'L3 picks the best path across routers.'},
+    {l:'Layer 2 · Data Link',r:'Hardware MAC addresses, frames and FCS error check',why:'L2 moves frames hop-by-hop across a local link.'},
+    {l:'Layer 1 · Physical',r:'Sends raw 1s and 0s as voltage, light or radio waves',why:'L1 is cables, plugs, Wi-Fi signals and bits.'}
+  ]},
+  pdus:{title:'Layer ↔ PDU & Addressing',pairs:[
+    {l:'Layers 5–7 (Upper)',r:'PDU: Data (app payload)',why:'Upper layers work with application Data.'},
+    {l:'Layer 4 · Transport',r:'PDU: Segment (TCP) / Datagram (UDP) · Port numbers',why:'Transport adds source/dest port numbers.'},
+    {l:'Layer 3 · Network',r:'PDU: Packet · IPv4 / IPv6 addresses',why:'Network wraps segments into Packets with IP addresses.'},
+    {l:'Layer 2 · Data Link',r:'PDU: Frame · MAC addresses + FCS trailer',why:'Data Link wraps packets into Frames with MACs.'},
+    {l:'Layer 1 · Physical',r:'PDU: Bits · Electrical, light or radio signals',why:'Physical sends raw Bits onto the medium.'}
+  ]},
+  protos:{title:'Layer ↔ Protocols',pairs:[
+    {l:'Layer 7 · Application',r:'HTTP, HTTPS, DNS, DHCP, SSH, SMTP',why:'End-user and management protocols live at L7.'},
+    {l:'Layer 6 · Presentation',r:'TLS/SSL encryption, JPEG, UTF-8, gzip',why:'Formatting, encryption and compression live at L6.'},
+    {l:'Layer 4 · Transport',r:'TCP (reliable) and UDP (fast, connectionless)',why:'TCP and UDP are the two core Transport protocols.'},
+    {l:'Layer 3 · Network',r:'IPv4, IPv6, ICMP (ping), OSPF',why:'IP addressing, ping and routing protocols live at L3.'},
+    {l:'Layer 2 · Data Link',r:'Ethernet (802.3), Wi-Fi (802.11), ARP',why:'LAN framing and MAC resolution live at L2.'},
+    {l:'Layer 1 · Physical',r:'Cat6 copper, fibre optic, 1000BASE-T, radio',why:'Physical media and signalling standards live at L1.'}
+  ]},
+  devs:{title:'Layer ↔ Devices',pairs:[
+    {l:'Layer 7 · Application',r:'Web browser, email client, proxy firewall',why:'Software applications and L7 proxies inspect app data.'},
+    {l:'Layer 4 · Transport',r:'Stateful firewall filtering TCP/UDP ports',why:'Port-filtering firewalls inspect L4 TCP/UDP headers.'},
+    {l:'Layer 3 · Network',r:'Router, Layer 3 switch',why:'Routers make forwarding decisions using IP addresses.'},
+    {l:'Layer 2 · Data Link',r:'Layer 2 Switch, NIC, Wireless Access Point',why:'Switches and NICs forward frames using MAC addresses.'},
+    {l:'Layer 1 · Physical',r:'Hub, repeater, patch cable, RJ45 connector',why:'Hubs and cables only repeat electrical/optical signals.'}
+  ]}
+};
+
+function renderOsiMatch(){
+  let deckKey='jobs', selL=null, matched={}, leftList=[], rightList=[];
+  function initDeck(k){
+    deckKey=k;selL=null;matched={};
+    const d=V6_MATCH_DECKS[k];
+    leftList=d.pairs.map((p,i)=>({id:i,t:p.l,why:p.why}));
+    rightList=shuffle(d.pairs.map((p,i)=>({id:i,t:p.r,why:p.why})));
+    draw();
+  }
+  function draw(){
+    const done=Object.keys(matched).length===leftList.length;
+    $('#o6Body').innerHTML=
+      '<p class="lead">Tap a layer on the left, then tap its matching card on the right. Wrong taps give an instant mini-hint!</p>'
+      +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">'
+      +Object.entries(V6_MATCH_DECKS).map(([k,d])=>'<button class="btn sm '+(k===deckKey?'blue':'ghost')+'" data-mdk="'+k+'">'+esc(d.title)+'</button>').join('')
+      +'</div>'
+      +'<div class="panel">'
+      +'<div class="matchgrid">'
+      +'<div class="mcol">'+leftList.map(x=>'<button class="mitem '+(matched[x.id]?'matched':selL===x.id?'sel':'')+'" data-ml="'+x.id+'" '+(matched[x.id]?'disabled':'')+'><b>'+esc(x.t)+'</b></button>').join('')+'</div>'
+      +'<div class="mcol">'+rightList.map(x=>'<button class="mitem '+(matched[x.id]?'matched':'')+'" data-mr="'+x.id+'" '+(matched[x.id]?'disabled':'')+'>'+esc(x.t)+'</button>').join('')+'</div>'
+      +'</div>'
+      +'<div id="mFb" style="margin-top:8px">'+(done?'<div class="explain good"><b>All pairs matched!</b> Try another deck above to lock in all four angles (Jobs, PDUs, Protocols, Devices).</div>':'<div class="small muted">Pick a layer card on the left, then click its match on the right.</div>')+'</div>'
+      +'</div>';
+
+    $$('[data-mdk]').forEach(b=>b.onclick=()=>initDeck(b.dataset.mdk));
+    $$('[data-ml]').forEach(b=>b.onclick=()=>{selL=+b.dataset.ml;draw();});
+    $$('[data-mr]').forEach(b=>b.onclick=()=>{
+      if(selL===null){$('#mFb').innerHTML='<div class="v6hint">Tap a <b>left</b> card first, then its match on the right.</div>';return;}
+      const rid=+b.dataset.mr;
+      if(rid===selL){
+        matched[rid]=true;selL=null;award(2);play('good');
+        if(Object.keys(matched).length===leftList.length){award(4);play('level');v6State().osiMatch++;save();}
+        draw();
+      }else{
+        play('bad');
+        b.classList.add('bad');
+        const lObj=leftList.find(x=>x.id===selL);
+        $('#mFb').innerHTML='<div class="explain bad"><b>Not a match.</b> Hint for <b>'+esc(lObj.t)+'</b>: '+esc(lObj.why)+'</div>';
+      }
+    });
+  }
+  initDeck('jobs');
+}
+
+/* ---------- Game 4: Hop-by-Hop Layer Simulator ---------- */
+const V6_HOPS=[
+  {dev:'Ethernet Hub (Old Repeater)',topo:'PC1 ── [ HUB ] ── Switch',want:[1],
+   q:'A signal enters an old Ethernet hub. Which OSI layer(s) does the hub operate at?',
+   hint:'Hubs do not read MAC addresses or IP addresses — they just blast electrical bits out of every port.',
+   why:'A hub is strictly Layer 1 (Physical). It repeats raw electrical bits with no awareness of frames or IPs.'},
+  {dev:'Layer 2 Switch',topo:'PC1 ── [ SWITCH ] ── Router',want:[1,2],
+   q:'An Ethernet frame reaches a Layer 2 switch. Which OSI layers does the switch inspect to forward it?',
+   hint:'Switches receive bits on a port and read the destination MAC address to pick the exit port. They do NOT read IP addresses.',
+   why:'A Layer 2 switch works at Layer 1 (receives bits) and Layer 2 (reads MAC addresses, forwards frames). It leaves IPs and MACs unchanged.'},
+  {dev:'Router (Default Gateway)',topo:'Switch ── [ ROUTER ] ── ISP',want:[1,2,3],
+   q:'A packet reaches your default gateway router. Which OSI layers does the router process?',
+   hint:'Routers strip the old L2 Ethernet frame, check the L3 destination IP in the routing table, and wrap it in a brand-new L2 frame.',
+   why:'A router processes L1 (bits), L2 (strips old MAC frame & builds new MAC frame for the next hop), and L3 (reads IP, decrements TTL, routes packet).'},
+  {dev:'Destination Web Server',topo:'Router ── [ WEB SERVER ]',want:[1,2,3,4,5,6,7],
+   q:'Your HTTPS request finally arrives at the destination web server. Which OSI layers does it process?',
+   hint:'An end host unwraps the entire stack from raw bits all the way up to the web server app!',
+   why:'End hosts (PCs and servers) implement all 7 layers: Physical → Data Link → Network → Transport → Session → Presentation (TLS) → Application (HTTP).'},
+  {dev:'Stateful Firewall (IP + Port filter)',topo:'LAN ── [ FIREWALL ] ── Internet',want:[1,2,3,4],
+   q:'A stateful packet-filtering firewall checks IP addresses AND TCP/UDP port numbers (blocking port 23 Telnet). Which layers does it inspect?',
+   hint:'IP addresses are L3 and TCP/UDP port numbers are L4 — plus it must receive bits (L1) and frames (L2).',
+   why:'A stateful L3/L4 firewall inspects L1–L4 so it can filter traffic by both IP address (L3) and TCP/UDP port (L4).'}
+];
+
+function renderOsiHops(){
+  let idx=0, sel=new Set(), checked=false;
+  function draw(){
+    const h=V6_HOPS[idx%V6_HOPS.length];
+    $('#o6Body').innerHTML=
+      '<p class="lead">Toggle the OSI layers that each network device actually uses as traffic passes through it.</p>'
+      +'<div class="panel">'
+      +'<div class="row" style="margin-bottom:8px"><span class="chip">Device '+((idx%V6_HOPS.length)+1)+'/'+V6_HOPS.length+'</span><span class="chip t mono">'+esc(h.topo)+'</span><span class="spacer"></span><button class="btn sm ghost" id="hopHintBtn">Show hint</button></div>'
+      +'<h3 style="margin:0 0 4px">'+esc(h.dev)+'</h3>'
+      +'<p class="qtext">'+esc(h.q)+'</p>'
+      +'<div id="hopHint" class="v6hint" style="display:none"><b>Hint:</b> '+esc(h.hint)+'</div>'
+      +'<div class="hopgrid">'
+      +[1,2,3,4,5,6,7].map(n=>{
+        const isOn=sel.has(n), inWant=h.want.includes(n);
+        let cls='hoptog';
+        if(checked){cls+=inWant?' ok':(isOn?' bad':'');}
+        else if(isOn)cls+=' on';
+        return '<button class="'+cls+'" data-hl="'+n+'" '+(checked?'disabled':'')+'><b>L'+n+'</b><br><span class="small">'+V6_OSI_NAME[n]+'</span></button>';
+      }).join('')
+      +'</div>'
+      +'<div class="row" style="margin-top:10px;gap:8px">'
+      +(!checked?'<button class="btn primary" id="hopCheck">Check layers</button>':'<button class="btn primary" id="hopNext">Next device</button>')
+      +'</div>'
+      +'<div id="hopFb" style="margin-top:8px"></div>'
+      +'</div>';
+
+    $('#hopHintBtn').onclick=()=>{$('#hopHint').style.display='block';};
+    $$('[data-hl]').forEach(b=>b.onclick=()=>{
+      const n=+b.dataset.hl;
+      if(sel.has(n))sel.delete(n);else sel.add(n);
+      draw();
+    });
+    if($('#hopCheck'))$('#hopCheck').onclick=()=>{
+      checked=true;
+      const got=Array.from(sel).sort((a,b)=>a-b);
+      const ok=got.length===h.want.length&&got.every((v,i)=>v===h.want[i]);
+      if(ok){award(4);play('good');v6State().osiHop++;save();}else play('bad');
+      draw();
+      $('#hopFb').innerHTML='<div class="explain '+(ok?'good':'bad')+'"><b>'+(ok?'Exact match!':'Expected L'+h.want[0]+'–L'+h.want[h.want.length-1]+':')+'</b> '+esc(h.why)+'</div>';
+    };
+    if($('#hopNext'))$('#hopNext').onclick=()=>{idx++;sel=new Set();checked=false;draw();};
+  }
+  draw();
+}
+/* ================= v6 integration: study cards, badges, missions ================= */
+STUDY.push(
+ {id:'v6ipv4rules',icon:'subnet',title:'IPv4 Quick Rules: Mask vs Prefix vs Range',html:()=>'<ul>'
+   +'<li><b>Prefix (/26, /28, /30):</b> locked network bits. Free host bits = <code>32 − slash</code>. Jump = <code>2^(free bits)</code>.</li>'
+   +'<li><b>Decimal mask:</b> four dotted numbers starting with <code>255</code> (e.g. <code>255.255.255.192</code>).</li>'
+   +'<li><b>Subnet range:</b> two IPs with a dash (e.g. <code>192.168.5.0–192.168.5.63</code>).</li>'
+   +'<li><b>Why −2?</b> Only for counting usable hosts (<code>2^h − 2</code>), removing network and broadcast.</li>'
+   +'<li><b>4 address rules:</b> Network = block start · First usable = network + 1 · Broadcast = next block − 1 · Last usable = broadcast − 1.</li></ul>'},
+ {id:'v6dev1192',icon:'shield',title:'IPv4 Address Planning & Device Assignment (11.9.2)',html:()=>'<ul>'
+   +'<li><b>Plan first:</b> count subnets, hosts, growth, intranet (private, e.g. <code>10.0.0.0/8</code>) vs DMZ (scarce public IPv4 → conserve with VLSM).</li>'
+   +'<li><b>End-user clients:</b> DHCP (leased, reusable; reconfigure DHCP &amp; renew if subnets change; IPv6 uses DHCPv6 or SLAAC).</li>'
+   +'<li><b>Servers &amp; peripherals:</b> predictable static private IPs.</li>'
+   +'<li><b>Internet-facing vs internal remote:</b> public IPv4 (via NAT) for public servers; private IP + VPN for remote access to internal servers.</li>'
+   +'<li><b>Intermediary devices (switches, APs):</b> predictable static IPs for management, monitoring &amp; security.</li>'
+   +'<li><b>Gateway (router/firewall):</b> lowest usable (<code>.1</code>) or highest usable address in each subnet.</li></ul>'}
+);
+BADGES.push(
+ {id:'v6tables',icon:'subnet',name:'Table master',desc:'Ace Table 1 and Table 2 in the IPv4 Subnet Table Matcher.',t:()=>S.v6&&S.v6.tablesDone&&S.v6.tablesDone.table1&&S.v6.tablesDone.table2},
+ {id:'v6nb5',icon:'map',name:'Network builder',desc:'Build 5 organisation networks in Network Builder.',t:()=>S.v6&&S.v6.nb&&Object.keys(S.v6.nb).length>=5},
+ {id:'v6nb20',icon:'trophy',name:'Chief network architect',desc:'Build 20+ organisation networks in Network Builder.',t:()=>S.v6&&S.v6.nb&&Object.keys(S.v6.nb).length>=20},
+ {id:'v6osi',icon:'layers',name:'OSI arcade champion',desc:'Complete a round in all 4 new v6 OSI Interactive Arcade games.',t:()=>S.v6&&S.v6.osiInsp>0&&S.v6.osiDet>0&&S.v6.osiMatch>0&&S.v6.osiHop>0}
+);
 /* ================= HOME ================= */
 const MISSIONS=[
  {name:'Cable Lab – Office board',mins:2,run:()=>go('cable',{board:0})},
@@ -4010,7 +5401,7 @@ const MISSIONS=[
  {name:'Subnet speed round',mins:2,run:()=>go('subnet',{mode:'speed'})},
  {name:'VLSM mission',mins:5,run:()=>go('subnet',{mode:'vlsm',mission:rint(0,2)})},
  {name:'Pass or Block',mins:2,run:()=>go('pob')},{name:'Pass or Block',mins:2,run:()=>go('pob')},{name:'Random patch bay',mins:2,run:()=>go('cable',{rand:true})},{name:'Number drills',mins:2,run:()=>go('quiz',{cat:'num'})},
- {name:'Lab 11.6.6 – Calculate IPv4 Subnets',mins:4,run:()=>go('lab',{g:'w1166'})},{name:'Lab 11.7.5 – Subnetting Scenario',mins:10,run:()=>go('lab',{g:'s1175'})},{name:'Packet Journey',mins:3,run:()=>go('lab',{g:'journey'})},{name:'OSI from Zero',mins:4,run:()=>go('osi0',{})},{name:'Mixed Lab + OSI Drill',mins:5,run:()=>go('mixdrill')},{name:'Default Gateway Detective',mins:3,run:()=>go('lab',{g:'gw'})},
+ {name:'Lab 11.6.6 – Calculate IPv4 Subnets',mins:4,run:()=>go('lab',{g:'w1166'})},{name:'Lab 11.7.5 – Subnetting Scenario',mins:10,run:()=>go('lab',{g:'s1175'})},{name:'Packet Journey',mins:3,run:()=>go('lab',{g:'journey'})},{name:'OSI from Zero',mins:4,run:()=>go('osi0',{})},{name:'Mixed Lab + OSI Drill',mins:5,run:()=>go('mixdrill')},{name:'Default Gateway Detective',mins:3,run:()=>go('lab',{g:'gw'})},{name:'IPv4 Master Lab – Table Matcher',mins:4,run:()=>go('ipv4lab',{tab:'tables'})},{name:'Network Builder (22 Scenarios)',mins:5,run:()=>go('netbuilder')},{name:'OSI Interactive Arcade',mins:4,run:()=>go('osiv6')},
  {name:'Review Misses',mins:2,run:()=>go('review'),when:()=>S.misses.length>0||dueSrs().length>0}];
 function surprise(){const pool=MISSIONS.filter(m=>!m.when||m.when());const m=pick(pool);toast('<b>Surprise mission:</b> '+esc(m.name)+' (~'+m.mins+' min)','',2500);m.run();}
 function ring(pct,col){pct=Math.max(0,Math.min(1,pct||0));const r=17,C=2*Math.PI*r;return `<svg class="ring" width="46" height="46" viewBox="0 0 46 46" aria-label="${Math.round(pct*100)}% complete"><circle cx="23" cy="23" r="${r}" fill="none" stroke="#1b2c3b" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${col||'#22c55e'}" stroke-width="5" stroke-linecap="${pct>0.02?'round':'butt'}" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 23 23)"/><text x="23" y="26.5" text-anchor="middle">${Math.round(pct*100)}%</text></svg>`;}
@@ -4024,6 +5415,9 @@ function progress(){
     codex:S.codexSeen.filter(id=>CXI[id]).length/CODEX.length,
     labs:(()=>{const L=(S.v5&&S.v5.labs)||{};return LAB_GAMES.filter(g=>L[g.g]&&L[g.g].right>0).length/LAB_GAMES.length;})(),
     osi0:(()=>{const V=S.v5||{};const sn=(V.osiSeen||[]).length/OSI_STORY.length;const L=V.labs||{};const gp=OSI_GAMES.concat([{k:'stack'}]).filter(g=>L[g.k]&&L[g.k].played).length/(OSI_GAMES.length+1);return Math.min(1,sn*0.4+gp*0.6);})(),
+    ipv4lab:(()=>{const V=S.v6||{};const td=V.tablesDone||{};return Math.min(1,((td.table1?0.3:0)+(td.table2?0.3:0)+Math.min(0.2,(V.trapsRight||0)*0.05)+Math.min(0.2,(V.devRight||0)*0.04)));})(),
+    netbuilder:(()=>{const V=S.v6||{};return Object.keys(V.nb||{}).length/V6_SCENARIOS.length;})(),
+    osiv6:(()=>{const V=S.v6||{};return ((V.osiInsp>0?0.25:0)+(V.osiDet>0?0.25:0)+(V.osiMatch>0?0.25:0)+(V.osiHop>0?0.25:0));})(),
     exam:(()=>{const b=(S.exam&&S.exam.best)||{};return Math.min(1,((b.final||0)>=70?0.4:(b.final||0)/70*0.4)+ITN_CHECKS.filter(c=>(b[c.id]||0)>=70).length/6*0.3+Array.from({length:17},(_,i)=>i+1).filter(m=>(b['m'+m]||0)>=70).length/17*0.3);})()};
 }
 function recommend(){
@@ -4061,6 +5455,9 @@ VIEWS.home=function(){
    </div></div>
   <div class="sect">${ic('play')}Training</div>
   <div class="grid3">
+   ${card('ipv4lab','subnet','IPv4 Master Lab','Interactive bit bar, Table 1 & 2 + random table matcher, planning & 11.9.2 devices, and worked examples.',6,'ipv4lab','I','#38bdf8',`<span class="chip ok">new v6</span>`)}
+   ${card('netbuilder','map','Network Builder (22 Scenarios)','Game inside the game: build real LANs for homes, cafés, libraries, companies, Solent Uni, DMZs and WANs.',6,'netbuilder','N','#22c55e',`<span class="chip ok">new v6</span>`)}
+   ${card('osiv6','layers','OSI Interactive Arcade','4 new OSI games: Packet Inspector envelope builder, Layer Detective, Card Match and Hop Layer Simulator.',4,'osiv6','A','#a78bfa',`<span class="chip ok">new v6</span>`)}
    ${card('subnet','subnet','Subnet Command Centre','Learn, visualise, practise and plan VLSM – your weak spot, made friendly.',3,'subnet','1','#22c55e',`<span class="chip ok">focus</span>`)}
    ${card('cable','cable','Cable Lab',BOARDS.length+' boards, a random patch bay and '+CABLE_SCEN.length+' Speed Wiring pairs.',2,'cable','2','#38bdf8')}
    ${card('tickets','wrench','Fix-It Tickets',TICKETS.length+' tickets: read real IOS output and choose the fix.',3,'tickets','3','#f59e0b')}
@@ -4082,10 +5479,10 @@ VIEWS.home=function(){
    <button class="topic" data-act="badges"><span class="mi" style="color:#fbbf24">${ic('trophy','lg')}</span><span><b>Achievements</b><small>${nb}/${BADGES.length} unlocked</small></span></button>
   </div>
   <p class="muted small kbdhint" style="margin-top:18px">Keys: <span class="kbd">Enter</span> recommended · <span class="kbd">1</span>–<span class="kbd">9</span> modules · <span class="kbd">E</span> Exam Centre · <span class="kbd">L</span> Lab Arcade · <span class="kbd">O</span> OSI from Zero · <span class="kbd">M</span> mixed drill · <span class="kbd">C</span> Codex · <span class="kbd">D</span> daily · <span class="kbd">S</span> surprise · <span class="kbd">Esc</span> home. Progress is saved in this browser.</p>`;
-  const ACTS={subnet:()=>go('subnet',{mode:S.subnet.walk?'solve':'learn'}),cable:()=>{const b=BOARDS.findIndex((x,i)=>!S.cable.boards.includes(i));go('cable',b<0?{rand:true}:{board:b});},pob:()=>go('pob'),exam:()=>go('exam'),study:()=>go('study'),tickets:()=>go('tickets'),osi:()=>go('osi',{mode:'tower'}),quiz:()=>go('quiz'),review:()=>go('review'),codex:()=>go('codex'),print:()=>go('print'),badges:()=>go('badges'),daily:()=>go('daily'),labs:()=>go('labs'),osi0:()=>go('osi0',{}),mixdrill:()=>go('mixdrill')};
+  const ACTS={subnet:()=>go('subnet',{mode:S.subnet.walk?'solve':'learn'}),cable:()=>{const b=BOARDS.findIndex((x,i)=>!S.cable.boards.includes(i));go('cable',b<0?{rand:true}:{board:b});},pob:()=>go('pob'),exam:()=>go('exam'),study:()=>go('study'),tickets:()=>go('tickets'),osi:()=>go('osi',{mode:'tower'}),quiz:()=>go('quiz'),review:()=>go('review'),codex:()=>go('codex'),print:()=>go('print'),badges:()=>go('badges'),daily:()=>go('daily'),labs:()=>go('labs'),osi0:()=>go('osi0',{}),mixdrill:()=>go('mixdrill'),ipv4lab:()=>go('ipv4lab',{}),netbuilder:()=>go('netbuilder',{}),osiv6:()=>go('osiv6',{})};
   $$('[data-act]').forEach(b=>b.onclick=ACTS[b.dataset.act]);
   $('#recoGo').onclick=()=>go(R.v,R.a);if(last)$('#contGo').onclick=()=>go(last.name,last.arg);$('#surprise').onclick=surprise;
-  keyHandler=e=>{const k=e.key.toLowerCase();if(e.key==='Enter')go(R.v,R.a);else if(k==='s')surprise();else if(k==='c')ACTS.codex();else if(k==='d')ACTS.daily();else if(k==='e')ACTS.exam();else if(k==='l')ACTS.labs();else if(k==='o')ACTS.osi0();else if(k==='m')ACTS.mixdrill();else{const m={1:'subnet',2:'cable',3:'tickets',4:'osi',5:'quiz',6:'review',7:'pob',8:'study',9:'exam'}[k];if(m)ACTS[m]();}};
+  keyHandler=e=>{const k=e.key.toLowerCase();if(e.key==='Enter')go(R.v,R.a);else if(k==='s')surprise();else if(k==='c')ACTS.codex();else if(k==='d')ACTS.daily();else if(k==='e')ACTS.exam();else if(k==='l')ACTS.labs();else if(k==='o')ACTS.osi0();else if(k==='m')ACTS.mixdrill();else if(k==='i')ACTS.ipv4lab();else if(k==='n')ACTS.netbuilder();else if(k==='a')ACTS.osiv6();else{const m={1:'subnet',2:'cable',3:'tickets',4:'osi',5:'quiz',6:'review',7:'pob',8:'study',9:'exam'}[k];if(m)ACTS[m]();}};
 };
 
 /* ================= SETTINGS ================= */
@@ -4137,7 +5534,7 @@ renderHeader();go('home');onboarding(false);
   if(!/^https?:$/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
-window.PQ={XB,XBI,XBM,xItem,xPick,xQuotas,xCorrect,xAnswered,xPerm,examQBI,XGEN,v6comp,ITN_MODS,ITN_CHECKS,ITN_W,QBI,genQ,pobExplain,pobRandom,pobIsBlock,SORT_ITEMS,CABLE_SCEN,STUDY,stepWorking,QCATS,sd:()=>SD,subnetCalc,ipToInt,intToIp,maskOf,QB,TICKETS,BOARDS,genSpeedQ,go,summarise,vlsmCanon,VLSM,minPrefixFor,wildOf,CODEX,BADGES,state:()=>S,gen1166,gen1155,gen1175,genVLSM,row1175,ROWS1175,genIp6,genIp6sub,genGw,genPing,genFrame,genSock,genShow,genJourney,genJourneyNet,genMix,g6comp,g6full,seededRng,LABQ,v5QBI,osiPoolQ,osiPoolSize,osiPoolTotal,OSI_GAMES,OSI_STORY,STACK_SEQ,LAB_GAMES,OSI_DOES,OSI_DEV,OSI_FIELD,OSI_TROUBLE,OSI_MCQ,workedSubnet};
+window.PQ={XB,XBI,XBM,xItem,xPick,xQuotas,xCorrect,xAnswered,xPerm,examQBI,XGEN,v6comp,ITN_MODS,ITN_CHECKS,ITN_W,QBI,genQ,pobExplain,pobRandom,pobIsBlock,SORT_ITEMS,CABLE_SCEN,STUDY,stepWorking,QCATS,sd:()=>SD,subnetCalc,ipToInt,intToIp,maskOf,QB,TICKETS,BOARDS,genSpeedQ,go,summarise,vlsmCanon,VLSM,minPrefixFor,wildOf,CODEX,BADGES,state:()=>S,gen1166,gen1155,gen1175,genVLSM,row1175,ROWS1175,genIp6,genIp6sub,genGw,genPing,genFrame,genSock,genShow,genJourney,genJourneyNet,genMix,g6comp,g6full,seededRng,LABQ,v5QBI,osiPoolQ,osiPoolSize,osiPoolTotal,OSI_GAMES,OSI_STORY,STACK_SEQ,LAB_GAMES,OSI_DOES,OSI_DEV,OSI_FIELD,OSI_TROUBLE,OSI_MCQ,workedSubnet,V6_SCENARIOS,v6ScenarioMath,v6BuildTable1,v6BuildTable2,v6BuildRandomTable,v6IpClass,v6IpScope,V6_TRAPS,V6_DEV_DRILL,V6_WORKED,V6_ENVELOPES,V6_FAULTS,V6_MATCH_DECKS,V6_HOPS};
 </script>
 </body>
 </html>
